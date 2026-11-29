@@ -1,0 +1,11 @@
+@media (max-width:650px) {
+  .wrapper { width: calc(100% - 30px); }
+  .section-title { gap: 8px; }
+  .section-title span { width: 14px; flex: 0 1 14px; }
+  .section-title h2 { min-width: 0; font-size: 22px; line-height: 1.08; text-align: center; }
+  .hero-benefits article, .hero-benefits article > div { min-width: 0; }
+  .hero-benefits { display: flex; flex-wrap: wrap; gap: 16px 0; }
+  .hero-benefits article { flex: 0 0 50%; }
+  .hero-benefits small { overflow-wrap: anywhere; }
+  .hero-benefits b { white-space: normal; }
+}
