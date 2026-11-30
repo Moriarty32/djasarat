@@ -1,0 +1,70 @@
+import {contactUrl,bookingMessage} from './links.mjs';
+const data=await fetch('./content.json').then(r=>{if(!r.ok)throw new Error('Content unavailable');return r.json()}).catch(()=>null);
+if(data){
+ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+ const booking=$('#booking-dialog'), menu=$('#menu-dialog'), lightbox=$('#lightbox');
+ let currentService='',currentStyle='',currentMessage=bookingMessage(),activeImage=0,expanded=false,filter='all',toastTimer,returnFocus=null;
+ const allowed=new Set(['service_id','style_id','placement','channel','device_category']);
+ const track=(name,parameters={})=>{const detail={name,parameters:Object.fromEntries(Object.entries(parameters).filter(([key])=>allowed.has(key)))};document.dispatchEvent(new CustomEvent('djasarat:analytics',{detail}));};
+ const toast=message=>{clearTimeout(toastTimer);$('.toast').textContent=message;toastTimer=setTimeout(()=>$('.toast').textContent='',4500)};
+ const dialogOpen=(dialog,trigger)=>{if(!dialog)return;returnFocus=trigger||document.activeElement;dialog._returnFocus=returnFocus;if(history.state?.djasaratDialog)history.replaceState({...history.state,djasaratDialog:dialog.id},'');else history.pushState({...history.state,djasaratDialog:dialog.id},'');dialog.showModal();document.body.classList.add('dialog-open');updateSticky();};
+ const close=(dialog,fromHistory=false)=>{if(!dialog?.open)return;dialog._fromHistory=fromHistory;dialog.close();};
+ for(const dialog of $$('dialog')){
+  dialog.querySelector('.close-dialog').addEventListener('click',()=>close(dialog));
+  dialog.addEventListener('cancel',event=>{event.preventDefault();close(dialog)});
+  dialog.addEventListener('click',event=>{if(event.target!==dialog)return;const r=dialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)close(dialog)});
+  dialog.addEventListener('close',()=>{document.body.classList.toggle('dialog-open',!!$('dialog[open]'));if(dialog===menu)$('.menu-toggle').setAttribute('aria-expanded','false');if(!dialog._fromHistory&&history.state?.djasaratDialog===dialog.id)history.back();dialog._fromHistory=false;dialog._returnFocus?.focus({preventScroll:true});updateSticky()});
+ }
+ window.addEventListener('popstate',()=>{for(const d of $$('dialog[open]'))close(d,true)});
+ function updateBooking(){
+  const service=data.services.find(s=>s.id===currentService), style=data.styles.find(s=>s.id===currentStyle);
+  currentMessage=bookingMessage(service?.name,style?.name);
+  $('#booking-context').textContent=style?`Обсудить образ: ${style.name}`:service?service.name:'';
+  $('#booking-message').textContent=currentMessage;
+  $('#booking-whatsapp').href=contactUrl('whatsapp',data.phone,currentMessage);
+  $('#booking-telegram').href=contactUrl('telegram',data.phone,currentMessage);
+ }
+ function openBooking(trigger){
+  if(menu.open)close(menu,true);
+  currentService=trigger.dataset.service||'';currentStyle=trigger.dataset.style||'';
+  updateBooking();
+  if(trigger.dataset.intent==='entrance'){
+   currentMessage='Я у дома на Верхнем переулке, 2. Подскажите, пожалуйста, как пройти.';
+   $('#booking-context').textContent='Помощь с входом';$('#booking-message').textContent=currentMessage;
+   $('#booking-whatsapp').href=contactUrl('whatsapp',data.phone,currentMessage);$('#booking-telegram').href=contactUrl('telegram',data.phone,currentMessage);
+  }
+  if(currentService)track('service_select',{service_id:currentService,placement:trigger.dataset.placement});
+  if(currentStyle)track('style_select',{style_id:currentStyle,placement:trigger.dataset.placement});
+  track('booking_open',{service_id:currentService,style_id:currentStyle,placement:trigger.dataset.placement});
+  dialogOpen(booking,trigger);
+ }
+ $$('.booking-trigger').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();openBooking(a)}));
+ $('.menu-toggle').hidden=false;
+ $('.menu-toggle').addEventListener('click',e=>{e.currentTarget.setAttribute('aria-expanded','true');dialogOpen(menu,e.currentTarget)});
+ menu.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>close(menu)));
+ window.addEventListener('resize',()=>{if(innerWidth>1024&&menu.open)close(menu)});
+ const heroCTA=$('[data-placement="hero"]');let heroVisible=true;
+ const sticky=$('.sticky-bar');
+ function updateSticky(){sticky.hidden=heroVisible||!!$('dialog[open]');}
+ if('IntersectionObserver'in window)new IntersectionObserver(entries=>{heroVisible=entries[0].isIntersecting;updateSticky()},{threshold:0}).observe(heroCTA);
+ const filtered=()=>data.styles.map((s,i)=>({...s,index:i})).filter(s=>filter==='all'||s.category===filter);
+ function renderGallery(){const list=filtered(),shown=new Set((expanded?list:list.slice(0,6)).map(s=>s.id));$$('.style-card').forEach(card=>card.hidden=!shown.has(card.dataset.styleId));$('.gallery-more').hidden=expanded||list.length<=6;}
+ $('.filters').hidden=false;
+ $$('.filters button').forEach(button=>button.addEventListener('click',()=>{filter=button.dataset.filter;expanded=false;$$('.filters button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));renderGallery()}));
+ $('.gallery-more').addEventListener('click',()=>{expanded=true;renderGallery();const cards=$$('.style-card:not([hidden])');cards[6]?.querySelector('button')?.focus()});renderGallery();
+ function showImage(index){activeImage=index;const s=data.styles[index];$('#lightbox-image').src=s.file;$('#lightbox-image').alt=`Визуальный пример: ${s.name}`;$('#lightbox-title').textContent=s.name;$('#lightbox-description').textContent=s.description;const list=filtered();$('#lightbox-count').textContent=`${list.findIndex(s=>s.index===index)+1} / ${list.length}`;}
+ $$('.image-open').forEach(button=>button.addEventListener('click',()=>{showImage(Number(button.dataset.index));dialogOpen(lightbox,button)}));
+ const stepImage=delta=>{const list=filtered();let i=list.findIndex(s=>s.index===activeImage);showImage(list[(i+delta+list.length)%list.length].index)};
+ $('#lightbox-prev').addEventListener('click',()=>stepImage(-1));$('#lightbox-next').addEventListener('click',()=>stepImage(1));
+ lightbox.addEventListener('keydown',event=>{if(event.key==='ArrowLeft'){event.preventDefault();stepImage(-1)}if(event.key==='ArrowRight'){event.preventDefault();stepImage(1)}});
+ $('#lightbox-booking').addEventListener('click',event=>{event.preventDefault();const trigger=$(`.style-card[data-style-id="${data.styles[activeImage].id}"] .booking-trigger`);const original=lightbox._returnFocus;close(lightbox,true);openBooking(trigger);booking._returnFocus=original});
+ async function copyText(value){
+  try{if(!navigator.clipboard?.writeText)throw new Error('Clipboard unavailable');await navigator.clipboard.writeText(value);return true}catch{
+   const area=document.createElement('textarea');area.value=value;area.setAttribute('aria-label','Текст для копирования');area.style.cssText='position:fixed;left:16px;top:16px;width:calc(100% - 32px);height:110px;z-index:9999';const parent=$('dialog[open]')||document.body;parent.append(area);area.focus();area.select();let ok=false;try{ok=document.execCommand('copy')}catch{}if(ok)area.remove();else{toast('Выделите и скопируйте текст вручную');area.addEventListener('blur',()=>area.remove(),{once:true})}return ok;
+  }
+ }
+ $$('[data-copy]').forEach(button=>{button.hidden=false;button.addEventListener('click',async()=>{const key=button.dataset.copy;const value=key==='address'?data.address:key==='message'?currentMessage:data.phone;const focused=document.activeElement;if(await copyText(value)){toast(key==='address'?'Адрес скопирован':key==='message'?'Текст сообщения скопирован':'Номер скопирован');focused?.focus({preventScroll:true});if(key!=='message')track(key==='address'?'copy_address':'copy_phone',{channel:button.dataset.channel})}})});
+ $$('[data-channel]').forEach(a=>a.addEventListener('click',()=>track('contact_click',{channel:a.dataset.channel,service_id:currentService,style_id:currentStyle})));
+ $$('a[href^="tel:"]:not(.booking-trigger):not([data-channel])').forEach(a=>a.addEventListener('click',()=>track('contact_click',{channel:'phone'})));
+ $$('[data-event]').forEach(a=>a.addEventListener('click',()=>track(a.dataset.event)));
+}

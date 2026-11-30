@@ -1,0 +1,82 @@
+{
+  "phone": "+79529608805",
+  "display": "+7 (952) 960-88-05",
+  "address": "Брянск, Верхний переулок, 2",
+  "mapUrl": "https://yandex.ru/maps/?text=%D0%91%D1%80%D1%8F%D0%BD%D1%81%D0%BA%2C%20%D0%92%D0%B5%D1%80%D1%85%D0%BD%D0%B8%D0%B9%20%D0%BF%D0%B5%D1%80%D0%B5%D1%83%D0%BB%D0%BE%D0%BA%2C%202",
+  "services": [
+    {
+      "id": "mens-haircut",
+      "name": "Мужская стрижка"
+    },
+    {
+      "id": "beard",
+      "name": "Оформление бороды"
+    }
+  ],
+  "styles": [
+    {
+      "id": "short",
+      "name": "Коротко и аккуратно",
+      "description": "Простая короткая форма без сложной укладки.",
+      "category": "short",
+      "origin": "generated",
+      "file": "assets/style-short.webp"
+    },
+    {
+      "id": "classic",
+      "name": "Сдержанная классика",
+      "description": "Естественное направление и собранный силуэт.",
+      "category": "classic",
+      "origin": "unverified",
+      "file": "assets/style-classic.webp"
+    },
+    {
+      "id": "crop",
+      "name": "Текстурный кроп",
+      "description": "Короткая длина и выразительная фактура.",
+      "category": "texture",
+      "origin": "unverified",
+      "file": "assets/style-crop.webp"
+    },
+    {
+      "id": "fade",
+      "name": "Чёткий фейд",
+      "description": "Плавный переход и более заметная геометрия.",
+      "category": "short",
+      "origin": "unverified",
+      "file": "assets/style-fade.webp"
+    },
+    {
+      "id": "curls",
+      "name": "Кудри и борода",
+      "description": "Естественная текстура и оформленный контур.",
+      "category": "beard",
+      "origin": "unverified",
+      "file": "assets/style-curls.webp"
+    },
+    {
+      "id": "silver",
+      "name": "Классика с сединой",
+      "description": "Спокойная форма с естественной линией роста.",
+      "category": "classic",
+      "origin": "generated",
+      "file": "assets/style-silver.webp"
+    },
+    {
+      "id": "halfbox",
+      "name": "Привычный полубокс",
+      "description": "Мягкий переход и умеренная длина сверху.",
+      "category": "short",
+      "origin": "generated",
+      "file": "assets/style-halfbox.webp"
+    },
+    {
+      "id": "medium",
+      "name": "Средняя длина",
+      "description": "Свободное движение и мягкая ножничная форма.",
+      "category": "texture",
+      "origin": "generated",
+      "file": "assets/style-medium.webp"
+    }
+  ]
+}
