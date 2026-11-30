@@ -1,5 +1,5 @@
 import {contactUrl,bookingMessage} from './links.mjs';
-const data=await fetch('./content.json').then(r=>{if(!r.ok)throw new Error('Content unavailable');return r.json()}).catch(()=>null);
+const data=await fetch('./content.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('Content unavailable');return r.json()}).catch(()=>null);
 if(data){
  const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
  const booking=$('#booking-dialog'), menu=$('#menu-dialog'), lightbox=$('#lightbox');

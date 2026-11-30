@@ -16,16 +16,16 @@
   "styles": [
     {
       "id": "short",
-      "name": "Коротко и аккуратно",
-      "description": "Простая короткая форма без сложной укладки.",
+      "name": "Короткая мужская стрижка",
+      "description": "Лаконичная длина. Чистый силуэт. Сдержанность, в которой чувствуется уверенность.",
       "category": "short",
       "origin": "generated",
       "file": "assets/style-short-fixed.jpg"
     },
     {
       "id": "classic",
-      "name": "Сдержанная классика",
-      "description": "Естественное направление и собранный силуэт.",
+      "name": "Классическая стрижка",
+      "description": "Естественный пробор и спокойная линия. Образ, уместный и в деловом, и в личном ритме.",
       "category": "classic",
       "origin": "generated",
       "file": "assets/ref-style-classic.webp"
@@ -33,15 +33,15 @@
     {
       "id": "crop",
       "name": "Текстурный кроп",
-      "description": "Короткая длина и выразительная фактура.",
+      "description": "Короткая длина и живая текстура. Мужской кроп для тех, кто замечает детали.",
       "category": "texture",
       "origin": "generated",
       "file": "assets/ref-style-crop.webp"
     },
     {
       "id": "fade",
-      "name": "Чёткий фейд",
-      "description": "Плавный переход и более заметная геометрия.",
+      "name": "Стрижка фейд",
+      "description": "Плавный переход и выразительная геометрия. Характер, который читается в силуэте.",
       "category": "short",
       "origin": "generated",
       "file": "assets/ref-style-fade.webp"
@@ -49,7 +49,7 @@
     {
       "id": "curls",
       "name": "Кудри и борода",
-      "description": "Естественная текстура и оформленный контур.",
+      "description": "Свобода естественных кудрей и акцент на бороде. Форма, которая не спорит с вашей природой.",
       "category": "beard",
       "origin": "generated",
       "file": "assets/ref-style-curls.webp"
@@ -57,23 +57,23 @@
     {
       "id": "silver",
       "name": "Классика с сединой",
-      "description": "Спокойная форма с естественной линией роста.",
+      "description": "Естественная седина и сдержанная форма. Зрелый стиль без желания казаться кем-то другим.",
       "category": "classic",
       "origin": "generated",
       "file": "assets/ref-style-silver.webp"
     },
     {
       "id": "halfbox",
-      "name": "Привычный полубокс",
-      "description": "Мягкий переход и умеренная длина сверху.",
+      "name": "Мужской полубокс",
+      "description": "Знакомая форма с выразительным силуэтом. Спокойный выбор для собранного образа на каждый день.",
       "category": "short",
       "origin": "generated",
       "file": "assets/ref-style-halfbox.webp"
     },
     {
       "id": "medium",
-      "name": "Средняя длина",
-      "description": "Свободное движение и мягкая ножничная форма.",
+      "name": "Стрижка на средние волосы",
+      "description": "Мягкие линии и естественное движение волос. Чуть больше свободы — тот же характер.",
       "category": "texture",
       "origin": "generated",
       "file": "assets/ref-style-medium.webp"
