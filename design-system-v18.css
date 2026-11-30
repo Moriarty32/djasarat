@@ -39,7 +39,6 @@ body.page-prices main .faq-section.haircut-faq {
   background-size: auto, 800px !important;
   color: var(--dark-text) !important;
   color-scheme: light;
-  border-block: 1px solid #cdc8b8;
 }
 
 /* The same paper stock on the remaining pages, so the whole site keeps the
@@ -76,7 +75,6 @@ body.page-combo main .faq-section.haircut-faq {
   background-size: auto, 800px !important;
   color: var(--dark-text) !important;
   color-scheme: light;
-  border-block: 1px solid #cdc8b8;
 }
 
 /* Labels keep ink on paper; only the numbers carry the gold. */
@@ -162,6 +160,14 @@ body.page-prices main .prices-catalog .prices-table-heading h2 {
    though the section around them is paper. */
 body.page-prices main .prices-direction-image .prices-image-title,
 body.page-prices main .prices-direction-image .image-zoom {
+  color: #f7f1e7 !important;
+}
+body.haircut-page main .haircut-gallery .style-card .haircut-card-heading,
+body.haircut-page main .haircut-gallery .style-card .haircut-card-title,
+body.page-beard main .haircut-gallery .style-card .haircut-card-heading,
+body.page-beard main .haircut-gallery .style-card .haircut-card-title,
+body.page-combo main .haircut-gallery .style-card .haircut-card-heading,
+body.page-combo main .haircut-gallery .style-card .haircut-card-title {
   color: #f7f1e7 !important;
 }
 
