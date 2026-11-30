@@ -28,8 +28,8 @@ body.page-prices main .prices-directions,
 body.page-prices main .faq-section.haircut-faq {
   --text: #181a15;
   --muted: #43473f;
-  --accent: #8f7340;
-  --accent-hover: #755f36;
+  --accent: #7d6234;
+  --accent-hover: #6f562c;
   --line: #c9c6b8;
   --paper-line: #bdb9ab;
   background-color: var(--paper) !important;
@@ -40,6 +40,107 @@ body.page-prices main .faq-section.haircut-faq {
   color: var(--dark-text) !important;
   color-scheme: light;
   border-block: 1px solid #cdc8b8;
+}
+
+/* The same paper stock on the remaining pages, so the whole site keeps the
+   homepage rhythm of dark scenes, paper spreads and leather bands. */
+body.page-master main .master-introduction,
+body.page-master main .master-services,
+body.page-master main .faq-section.master-faq,
+body.page-works main .works-gallery,
+body.page-works main .works-services,
+body.page-works main .faq-section.haircut-faq,
+body.page-contacts main .contact-hub,
+body.page-contacts main .contact-channels,
+body.page-contacts main .contacts-save,
+body.page-contacts main .faq-section.contacts-faq,
+body.haircut-page main .haircut-price,
+body.haircut-page main .gallery-section.haircut-gallery,
+body.haircut-page main .faq-section.haircut-faq,
+body.page-beard main .beard-price,
+body.page-beard main .gallery-section.haircut-gallery,
+body.page-beard main .faq-section.haircut-faq,
+body.page-combo main .combo-offer,
+body.page-combo main .gallery-section.haircut-gallery,
+body.page-combo main .faq-section.haircut-faq {
+  --text: #181a15;
+  --muted: #43473f;
+  --accent: #7d6234;
+  --accent-hover: #6f562c;
+  --line: #c9c6b8;
+  --paper-line: #bdb9ab;
+  background-color: var(--paper) !important;
+  background-image:
+    linear-gradient(rgba(244, 238, 227, .6), rgba(244, 238, 227, .6)),
+    url('assets/ref-paper.webp') !important;
+  background-size: auto, 800px !important;
+  color: var(--dark-text) !important;
+  color-scheme: light;
+  border-block: 1px solid #cdc8b8;
+}
+
+/* Labels keep ink on paper; only the numbers carry the gold. */
+body.page-master main .master-introduction .section-label,
+body.page-master main .master-services .section-label,
+body.page-master main .faq-section .section-label,
+body.page-works main .works-gallery .section-label,
+body.page-works main .works-services .section-label,
+body.page-works main .faq-section .section-label,
+body.page-contacts main .contact-channels .section-label,
+body.page-contacts main .contacts-save .section-label,
+body.page-contacts main .faq-section .section-label,
+body.haircut-page main .haircut-price .section-label,
+body.haircut-page main .gallery-section .section-label,
+body.haircut-page main .faq-section .section-label,
+body.page-beard main .beard-price .section-label,
+body.page-beard main .gallery-section .section-label,
+body.page-beard main .faq-section .section-label,
+body.page-combo main .combo-offer .section-label,
+body.page-combo main .gallery-section .section-label,
+body.page-combo main .faq-section .section-label {
+  color: #181a15 !important;
+}
+body.page-contacts main .contact-channels .contacts-kicker,
+body.page-contacts main .contacts-save .contacts-kicker {
+  color: #181a15 !important;
+}
+
+/* A filled filter tab needs the dark ink plate on paper; the bronze fill would
+   leave the small label under 4.5:1. */
+body.service-page main .gallery-section .filters button[aria-pressed='true'] {
+  background: #181a15 !important;
+  color: #d8b982 !important;
+}
+
+/* Sections that use the shared .shell width are let out to the page edges and
+   padded back, so the paper is full-bleed instead of a floating panel. */
+body.page-works main .works-gallery,
+body.page-contacts main .contact-hub,
+body.page-contacts main .contacts-save {
+  width: 100% !important;
+  max-width: none !important;
+  margin-inline: 0 !important;
+  padding-inline: max(56px, calc((100% - 1320px) / 2)) !important;
+}
+
+/* The empty-portfolio card was a dark plate; on paper it becomes a drawn frame
+   so its own text follows the ink of the section. */
+body.page-works main .works-gallery .works-empty {
+  background-color: transparent !important;
+  background-image: none !important;
+  border-color: #c9c6b8 !important;
+}
+
+/* Two panels stay dark on purpose — the address plate and the joint-price
+   card — so they get the dark-surface palette back. */
+body.page-contacts main .contact-hub .contacts-map-panel,
+body.page-combo main .combo-offer .combo-price-panel {
+  --text: #f7f1e7;
+  --muted: #d4cfc4;
+  --accent: #c8a66e;
+  --accent-hover: #dfc38e;
+  --line: #6a6554;
+  color: var(--text) !important;
 }
 
 /* The catalogue uses the shared .shell width, so it has to be let out to the
@@ -74,17 +175,26 @@ body.page-prices main .faq-section .section-label {
 }
 
 @media (max-width: 1024px) {
-  body.page-prices main .prices-catalog {
+  body.page-prices main .prices-catalog,
+  body.page-works main .works-gallery,
+  body.page-contacts main .contact-hub,
+  body.page-contacts main .contacts-save {
     padding-inline: 24px !important;
   }
 }
 @media (max-width: 430px) {
-  body.page-prices main .prices-catalog {
+  body.page-prices main .prices-catalog,
+  body.page-works main .works-gallery,
+  body.page-contacts main .contact-hub,
+  body.page-contacts main .contacts-save {
     padding-inline: 20px !important;
   }
 }
 @media (max-width: 350px) {
-  body.page-prices main .prices-catalog {
+  body.page-prices main .prices-catalog,
+  body.page-works main .works-gallery,
+  body.page-contacts main .contact-hub,
+  body.page-contacts main .contacts-save {
     padding-inline: 16px !important;
   }
 }
