@@ -20,25 +20,33 @@ if(data){
   const service=data.services.find(s=>s.id===currentService), style=data.styles.find(s=>s.id===currentStyle);
   currentMessage=bookingMessage(service?.name,style?.name);
   $('#booking-context').textContent=style?`Обсудить образ: ${style.name}`:service?service.name:'';
+  $('#booking-context').hidden=!style;const choice=booking.querySelector(`input[name=service][value="${currentService||'mens-haircut'}"]`);if(choice)choice.checked=true;
   $('#booking-message').textContent=currentMessage;
   $('#booking-whatsapp').href=contactUrl('whatsapp',data.phone,currentMessage);
   $('#booking-telegram').href=contactUrl('telegram',data.phone,currentMessage);
  }
  function openBooking(trigger){
   if(menu.open)close(menu,true);
-  currentService=trigger.dataset.service||'';currentStyle=trigger.dataset.style||'';
+  currentService=trigger.dataset.service||'';currentStyle=trigger.dataset.style||'';$('#booking-form').reset();$('#booking-form-status').textContent='';$('#booking-phone').setCustomValidity('');$('#booking-wish').hidden=true;$('#booking-wish-toggle').setAttribute('aria-expanded','false');$('#booking-wish-toggle').lastElementChild.textContent='Добавить пожелание';$('#booking-consent-note').hidden=true;$('.booking-consent-info').setAttribute('aria-expanded','false');
   updateBooking();
   if(trigger.dataset.intent==='entrance'){
    currentMessage='Я у дома на Верхнем переулке, 2. Подскажите, пожалуйста, как пройти.';
-   $('#booking-context').textContent='Помощь с входом';$('#booking-message').textContent=currentMessage;
+   $('#booking-context').hidden=false;$('#booking-context').textContent='Помощь с входом';$('#booking-message').textContent=currentMessage;
    $('#booking-whatsapp').href=contactUrl('whatsapp',data.phone,currentMessage);$('#booking-telegram').href=contactUrl('telegram',data.phone,currentMessage);
   }
-  if(trigger.dataset.intent==='works'){currentMessage='Здравствуйте, Джасарат! Покажите, пожалуйста, примеры ваших реальных работ по стрижкам и оформлению бороды.';$('#booking-context').textContent='Примеры реальных работ';$('#booking-message').textContent=currentMessage;$('#booking-whatsapp').href=contactUrl('whatsapp',data.phone,currentMessage);$('#booking-telegram').href=contactUrl('telegram',data.phone,currentMessage);}
+  if(trigger.dataset.intent==='works'){currentMessage='Здравствуйте, Джасарат! Покажите, пожалуйста, примеры ваших реальных работ по стрижкам и оформлению бороды.';$('#booking-context').hidden=false;$('#booking-context').textContent='Примеры реальных работ';$('#booking-message').textContent=currentMessage;$('#booking-whatsapp').href=contactUrl('whatsapp',data.phone,currentMessage);$('#booking-telegram').href=contactUrl('telegram',data.phone,currentMessage);}
   if(currentService)track('service_select',{service_id:currentService,placement:trigger.dataset.placement});
   if(currentStyle)track('style_select',{style_id:currentStyle,placement:trigger.dataset.placement});
   track('booking_open',{service_id:currentService,style_id:currentStyle,placement:trigger.dataset.placement});
   dialogOpen(booking,trigger);
  }
+ const bookingForm=$('#booking-form');
+ bookingForm.addEventListener('submit',event=>{event.preventDefault();if(!bookingForm.reportValidity())return;$('#booking-form-status').textContent='Демонстрация: данные не отправлены. Для записи свяжитесь с мастером напрямую ниже.';});
+ $('#booking-phone').addEventListener('input',event=>{let digits=event.target.value.replace(/\D/g,'');if(digits.startsWith('8'))digits='7'+digits.slice(1);if(digits&&!digits.startsWith('7'))digits='7'+digits;digits=digits.slice(0,11);const n=digits.slice(1);let value=digits?'+7':'';if(n.length)value+=' ('+n.slice(0,3);if(n.length>=3)value+=')';if(n.length>3)value+=' '+n.slice(3,6);if(n.length>6)value+='-'+n.slice(6,8);if(n.length>8)value+='-'+n.slice(8,10);event.target.value=value;event.target.setCustomValidity(digits.length===11?'':'Введите полный номер телефона: 11 цифр.');$('#booking-form-status').textContent='';});
+ $('#booking-wish-toggle').addEventListener('click',event=>{const open=$('#booking-wish').hidden;$('#booking-wish').hidden=!open;event.currentTarget.setAttribute('aria-expanded',String(open));event.currentTarget.lastElementChild.textContent=open?'Скрыть пожелание':'Добавить пожелание';if(open)$('#booking-note').focus();});
+ $('.booking-consent-info').addEventListener('click',event=>{const open=$('#booking-consent-note').hidden;$('#booking-consent-note').hidden=!open;event.currentTarget.setAttribute('aria-expanded',String(open));});
+ booking.querySelectorAll('input[name=service]').forEach(input=>input.addEventListener('change',()=>{currentService=input.value==='advice'?'':input.value;currentStyle='';updateBooking();if(input.value==='advice'){currentMessage='Здравствуйте, Джасарат! Нужен совет по выбору стрижки или оформлению бороды. Подскажите, пожалуйста, когда можно записаться.';$('#booking-message').textContent=currentMessage;$('#booking-whatsapp').href=contactUrl('whatsapp',data.phone,currentMessage);$('#booking-telegram').href=contactUrl('telegram',data.phone,currentMessage);input.checked=true;}}));
+ $('.booking-location').addEventListener('click',event=>{event.preventDefault();close(booking);setTimeout(()=>document.querySelector('#contacts').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}),80);});
  $$('.booking-trigger').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();openBooking(a)}));
  $('.menu-toggle').hidden=false;
  $('.menu-toggle').addEventListener('click',e=>{e.currentTarget.setAttribute('aria-expanded','true');dialogOpen(menu,e.currentTarget)});
