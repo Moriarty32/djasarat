@@ -1,3 +1,4 @@
+import {initPortfolio} from './portfolio.mjs';
 import {priceBookingMessage} from './pricing.mjs';
 import {setArrowLabel} from './icons.mjs';
 import {contactUrl,bookingMessage} from './links.mjs';
@@ -5,14 +6,14 @@ const data=await fetch(new URL(document.body.dataset.content||'content.json',imp
 if(data){
  const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
  const booking=$('#booking-dialog'), menu=$('#menu-dialog'), lightbox=$('#lightbox');
- const isHaircut=data.page==='haircut',isBeard=data.page==='beard',isCombo=data.page==='combo',isPrices=data.page==='prices',isService=isHaircut||isBeard||isCombo,galleryLimit=data.galleryLimit||6;
+ const isHaircut=data.page==='haircut',isBeard=data.page==='beard',isCombo=data.page==='combo',isPrices=data.page==='prices',isWorks=data.page==='works',isService=isHaircut||isBeard||isCombo,galleryLimit=data.galleryLimit||6;
  let selectedBeardIntent='';
  let currentIntent='';
  let currentService='',currentStyle='',currentMessage=bookingMessage(),activeImage=0,expanded=!isHaircut||innerWidth>700||data.styles.some(s=>'#'+s.anchor===location.hash),filter='all',toastTimer,returnFocus=null;
- const allowed=new Set(['service_id','style_id','placement','channel','device_category','page','intent','offer_status','type','page_id','source_block','provider','point_verified','price_revision']);
+ const allowed=new Set(['service_id','style_id','placement','channel','device_category','page','intent','offer_status','type','page_id','source_block','provider','point_verified','price_revision','work_id','image_id','kind','source','filter','count','result','source_page','content_kind']);
  const track=(name,parameters={})=>{const beardEvents={booking_open:'beard_booking_open',contact_click:'beard_contact_click',example_view:'beard_style_view',example_choose:'beard_style_contact',intent_select:'beard_intent_select',map_open:'beard_address_open',address_copy:'beard_address_copy'};const detail={name:isPrices?({map_open:'route_click',copy_address:'address_copy_success'}[name]||name):isCombo?({example_view:'combo_look_open',example_choose:'combo_look_choose',intent_select:'combo_preference_select',contact_click:'contact_channel_click',map_open:'route_click'}[name]||name):isBeard?(beardEvents[name]||name):name,parameters:Object.fromEntries(Object.entries({page:data.page||'home',...parameters}).filter(([key])=>allowed.has(key)))};document.dispatchEvent(new CustomEvent('djasarat:analytics',{detail}));};
  const toast=message=>{clearTimeout(toastTimer);$('.toast').textContent=message;toastTimer=setTimeout(()=>$('.toast').textContent='',4500)};
- const dialogOpen=(dialog,trigger)=>{if(!dialog)return;returnFocus=trigger||document.activeElement;dialog._returnFocus=returnFocus;if(history.state?.djasaratDialog)history.replaceState({...history.state,djasaratDialog:dialog.id},'');else history.pushState({...history.state,djasaratDialog:dialog.id},'');dialog.showModal();document.body.classList.add('dialog-open');updateSticky();};
+ const dialogOpen=(dialog,trigger,withHistory=true)=>{if(!dialog)return;returnFocus=trigger||document.activeElement;dialog._returnFocus=returnFocus;if(withHistory){if(history.state?.djasaratDialog)history.replaceState({...history.state,djasaratDialog:dialog.id},'');else history.pushState({...history.state,djasaratDialog:dialog.id},'');}dialog.showModal();document.body.classList.add('dialog-open');updateSticky();};
  const close=(dialog,fromHistory=false)=>{if(!dialog?.open)return;dialog._fromHistory=fromHistory;dialog.close();};
  for(const dialog of $$('dialog')){
   dialog.querySelector('.close-dialog').addEventListener('click',()=>close(dialog));
@@ -28,7 +29,7 @@ if(data){
   dialog.addEventListener('click',event=>{if(event.target!==dialog)return;const r=dialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)close(dialog)});
   dialog.addEventListener('close',()=>{document.body.classList.toggle('dialog-open',!!$('dialog[open]'));if(dialog===menu)$('.menu-toggle').setAttribute('aria-expanded','false');if(!dialog._fromHistory&&history.state?.djasaratDialog===dialog.id)history.back();dialog._fromHistory=false;dialog._returnFocus?.focus({preventScroll:true});updateSticky()});
  }
- window.addEventListener('popstate',()=>{for(const d of $$('dialog[open]'))close(d,true)});
+ window.addEventListener('popstate',()=>{for(const d of $$('dialog[open]'))if(d.id!=='portfolio-dialog')close(d,true)});
  function updateBooking(){
   const service=data.services.find(s=>s.id===currentService), style=data.styles.find(s=>s.id===currentStyle);
   if(isHaircut)$('#booking-title').textContent=currentService==='beard'?'Записаться на оформление бороды':'Записаться на мужскую стрижку';
@@ -49,6 +50,7 @@ if(data){
    $('#booking-context').hidden=!style&&!intentName;$('#booking-clear').hidden=!style&&!intentName;
   }
   if(service?.priceKnown&&!style&&!currentIntent)currentMessage=priceBookingMessage(service);
+  if(isWorks){$('#booking-context').hidden=!service;$('#booking-clear').hidden=!service;}
   if(isPrices){
    currentMessage=priceBookingMessage(service);
    $('#booking-service').value=service?.id||'';
@@ -85,6 +87,7 @@ if(data){
  $('.booking-consent-info')?.addEventListener('click',event=>{const open=$('#booking-consent-note').hidden;$('#booking-consent-note').hidden=!open;event.currentTarget.setAttribute('aria-expanded',String(open));});
  booking.querySelectorAll('input[name=service]').forEach(input=>input.addEventListener('change',()=>{currentService=input.value==='advice'?'':input.value;currentStyle='';currentIntent='';updateBooking();if(input.value==='advice'){currentMessage='Здравствуйте, Джасарат! Нужен совет по выбору стрижки или оформлению бороды. Подскажите, пожалуйста, когда можно записаться.';$('#booking-message').textContent=currentMessage;$('#booking-whatsapp').href=contactUrl('whatsapp',data.phone,currentMessage);$('#booking-telegram').href=contactUrl('telegram',data.phone,currentMessage);input.checked=true;}}));
  $('.booking-location').addEventListener('click',event=>{event.preventDefault();close(booking);setTimeout(()=>document.getElementById(data.locationId||'contacts')?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}),80);});
+ if(isWorks)$('#booking-clear').addEventListener('click',()=>{currentService='';currentStyle='';currentIntent='';updateBooking()});
  if(isPrices){
   const picker=$('#booking-service');for(const service of data.services){const option=document.createElement('option');option.value=service.id;option.textContent=service.name;picker.append(option)}
   picker.addEventListener('change',()=>{currentService=data.services.some(s=>s.id===picker.value)?picker.value:'';currentIntent='';currentStyle='';updateBooking()});
@@ -102,6 +105,7 @@ if(data){
   $$('[data-detail]').forEach(button=>button.addEventListener('click',()=>{$$('[data-detail]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));$$('[data-marker]').forEach(marker=>marker.classList.toggle('is-active',marker.dataset.marker===button.dataset.detail))}));
  }
  if(isCombo&&'IntersectionObserver'in window){const offerObserver=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){track('combo_offer_view',{offer_status:data.offerStatus});offerObserver.disconnect()}},{threshold:.2});offerObserver.observe($('#offer'));}
+ if(isWorks)initPortfolio(data,{dialogOpen,close,copyText,toast,track});
  $$('.booking-trigger').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();openBooking(a)}));
  $('.menu-toggle').hidden=false;
  $('.menu-toggle').addEventListener('click',e=>{e.currentTarget.setAttribute('aria-expanded','true');dialogOpen(menu,e.currentTarget)});
