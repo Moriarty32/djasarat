@@ -3,7 +3,7 @@ const data=await fetch('./content.json').then(r=>{if(!r.ok)throw new Error('Cont
 if(data){
  const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
  const booking=$('#booking-dialog'), menu=$('#menu-dialog'), lightbox=$('#lightbox');
- let currentService='',currentStyle='',currentMessage=bookingMessage(),activeImage=0,expanded=false,filter='all',toastTimer,returnFocus=null;
+ let currentService='',currentStyle='',currentMessage=bookingMessage(),activeImage=0,expanded=true,filter='all',toastTimer,returnFocus=null;
  const allowed=new Set(['service_id','style_id','placement','channel','device_category']);
  const track=(name,parameters={})=>{const detail={name,parameters:Object.fromEntries(Object.entries(parameters).filter(([key])=>allowed.has(key)))};document.dispatchEvent(new CustomEvent('djasarat:analytics',{detail}));};
  const toast=message=>{clearTimeout(toastTimer);$('.toast').textContent=message;toastTimer=setTimeout(()=>$('.toast').textContent='',4500)};
@@ -48,10 +48,10 @@ if(data){
  function updateSticky(){sticky.hidden=heroVisible||!!$('dialog[open]');}
  if('IntersectionObserver'in window)new IntersectionObserver(entries=>{heroVisible=entries[0].isIntersecting;updateSticky()},{threshold:0}).observe(heroCTA);
  const filtered=()=>data.styles.map((s,i)=>({...s,index:i})).filter(s=>filter==='all'||s.category===filter);
- function renderGallery(){const list=filtered(),shown=new Set((expanded?list:list.slice(0,6)).map(s=>s.id));$$('.style-card').forEach(card=>card.hidden=!shown.has(card.dataset.styleId));$('.gallery-more').hidden=expanded||list.length<=6;}
+ function renderGallery(){const list=filtered(),shown=new Set((expanded?list:list.slice(0,6)).map(s=>s.id));$$('.style-card').forEach(card=>card.hidden=!shown.has(card.dataset.styleId));$('.gallery-more').hidden=list.length<=6;$('.gallery-more').textContent=expanded?'Свернуть ↟':'Показать ещё ↗';$('.gallery-status').textContent=expanded?`Показаны все ${list.length} образов`:`Показаны ${Math.min(6,list.length)} из ${list.length} образов`;}
  $('.filters').hidden=false;
- $$('.filters button').forEach(button=>button.addEventListener('click',()=>{filter=button.dataset.filter;expanded=false;$$('.filters button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));renderGallery()}));
- $('.gallery-more').addEventListener('click',()=>{expanded=true;renderGallery();const cards=$$('.style-card:not([hidden])');cards[6]?.querySelector('button')?.focus()});renderGallery();
+ $$('.filters button').forEach(button=>button.addEventListener('click',()=>{filter=button.dataset.filter;expanded=true;$$('.filters button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));renderGallery()}));
+ $('.gallery-more').addEventListener('click',()=>{expanded=!expanded;renderGallery();const cards=$$('.style-card:not([hidden])');if(expanded)cards[6]?.querySelector('button')?.focus();else document.querySelector('#styles').scrollIntoView({behavior:'smooth',block:'start'})});renderGallery();
  function showImage(index){activeImage=index;const s=data.styles[index];$('#lightbox-image').src=s.file;$('#lightbox-image').alt=`Визуальный пример: ${s.name}`;$('#lightbox-title').textContent=s.name;$('#lightbox-description').textContent=s.description;const list=filtered();$('#lightbox-count').textContent=`${list.findIndex(s=>s.index===index)+1} / ${list.length}`;}
  $$('.image-open').forEach(button=>button.addEventListener('click',()=>{showImage(Number(button.dataset.index));dialogOpen(lightbox,button)}));
  const stepImage=delta=>{const list=filtered();let i=list.findIndex(s=>s.index===activeImage);showImage(list[(i+delta+list.length)%list.length].index)};
@@ -68,3 +68,5 @@ if(data){
  $$('a[href^="tel:"]:not(.booking-trigger):not([data-channel])').forEach(a=>a.addEventListener('click',()=>track('contact_click',{channel:'phone'})));
  $$('[data-event]').forEach(a=>a.addEventListener('click',()=>track(a.dataset.event)));
 }
+
+if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>{for(const entry of entries)if(entry.isIntersecting){entry.target.classList.add('reveal-ready');observer.unobserve(entry.target)}},{threshold:.08});document.querySelectorAll('.section-intro,.service,.gallery-head,.style-card,.master-copy,.contact-details,.map-panel,.faq-list,.closing-inner').forEach(el=>observer.observe(el));}

@@ -20,39 +20,39 @@
       "description": "Простая короткая форма без сложной укладки.",
       "category": "short",
       "origin": "generated",
-      "file": "assets/style-short.webp"
+      "file": "assets/ref-style-short.webp"
     },
     {
       "id": "classic",
       "name": "Сдержанная классика",
       "description": "Естественное направление и собранный силуэт.",
       "category": "classic",
-      "origin": "unverified",
-      "file": "assets/style-classic.webp"
+      "origin": "generated",
+      "file": "assets/ref-style-classic.webp"
     },
     {
       "id": "crop",
       "name": "Текстурный кроп",
       "description": "Короткая длина и выразительная фактура.",
       "category": "texture",
-      "origin": "unverified",
-      "file": "assets/style-crop.webp"
+      "origin": "generated",
+      "file": "assets/ref-style-crop.webp"
     },
     {
       "id": "fade",
       "name": "Чёткий фейд",
       "description": "Плавный переход и более заметная геометрия.",
       "category": "short",
-      "origin": "unverified",
-      "file": "assets/style-fade.webp"
+      "origin": "generated",
+      "file": "assets/ref-style-fade.webp"
     },
     {
       "id": "curls",
       "name": "Кудри и борода",
       "description": "Естественная текстура и оформленный контур.",
       "category": "beard",
-      "origin": "unverified",
-      "file": "assets/style-curls.webp"
+      "origin": "generated",
+      "file": "assets/ref-style-curls.webp"
     },
     {
       "id": "silver",
@@ -60,7 +60,7 @@
       "description": "Спокойная форма с естественной линией роста.",
       "category": "classic",
       "origin": "generated",
-      "file": "assets/style-silver.webp"
+      "file": "assets/ref-style-silver.webp"
     },
     {
       "id": "halfbox",
@@ -68,7 +68,7 @@
       "description": "Мягкий переход и умеренная длина сверху.",
       "category": "short",
       "origin": "generated",
-      "file": "assets/style-halfbox.webp"
+      "file": "assets/ref-style-halfbox.webp"
     },
     {
       "id": "medium",
@@ -76,7 +76,7 @@
       "description": "Свободное движение и мягкая ножничная форма.",
       "category": "texture",
       "origin": "generated",
-      "file": "assets/style-medium.webp"
+      "file": "assets/ref-style-medium.webp"
     }
   ]
 }
