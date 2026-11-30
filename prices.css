@@ -1,0 +1,160 @@
+/* Compact price-first page, using the existing type, brass, paper and graphite tokens. */
+.page-prices .prices-intro{padding-block:30px 28px}
+.page-prices .prices-intro .haircut-breadcrumbs{margin-bottom:22px}
+.page-prices .prices-intro .eyebrow{font:400 13px/1.5 Manrope,sans-serif;color:var(--accent-hover);margin-bottom:15px}
+.page-prices .prices-intro h1{font:500 clamp(45px,4.3vw,66px)/1.03 var(--serif);max-width:1000px;letter-spacing:-.025em}
+.page-prices .prices-lead{font-size:17px;max-width:65ch;color:var(--muted);margin-top:19px}
+.page-prices .prices-intro-address{font-size:14px;min-height:44px;margin-top:8px}
+.page-prices .prices-table-heading,.page-prices .prices-row{display:grid;grid-template-columns:minmax(0,1fr) 160px 205px 195px;gap:28px}
+.page-prices .prices-table-heading{border-block:1px solid var(--line);padding-block:17px;align-items:center}
+.page-prices .prices-table-heading h2{font:400 18px/1.4 Manrope,sans-serif;letter-spacing:.025em}
+.page-prices .prices-table-heading>span{font-size:12px;color:var(--muted)}
+.page-prices .prices-row{padding-block:29px;border-bottom:1px solid var(--line);align-items:start;scroll-margin-top:calc(var(--header) + 20px);transition:background .2s,border-color .2s}
+.page-prices .prices-row:target{border-block-color:var(--accent);background:#c8a66e08}
+.page-prices .prices-row-combo{background:#c8a66e08}
+.page-prices .prices-service h3{font:500 31px/1.1 var(--serif);margin:0}
+.page-prices .prices-service>p{font-size:15px;line-height:1.6;color:var(--muted);margin-top:12px;max-width:44ch}
+.page-prices .prices-service>.prices-scope-note{font-size:13px;margin-top:9px}
+.page-prices .prices-scope{margin-top:12px;border:0}
+.page-prices .prices-scope summary{display:flex;justify-content:space-between;align-items:center;gap:15px;min-height:44px;font-size:14px;color:var(--accent-hover);cursor:pointer;max-width:280px}
+.page-prices .prices-scope ul{padding-left:20px;font-size:14px;color:var(--muted);line-height:1.6}
+.page-prices .prices-row dl{margin:0;min-width:0}
+.page-prices .prices-row dt{font-size:12px;color:var(--muted);margin-bottom:9px}
+.page-prices .prices-time dd{font-size:14px;line-height:1.65;margin:0;max-width:17ch}
+.page-prices .prices-amount dd{font:500 31px/1.1 var(--serif);font-variant-numeric:tabular-nums;margin:0;max-width:14ch;color:var(--accent-hover)}
+.page-prices .prices-amount .prices-condition{font:400 13px/1.6 Manrope,sans-serif;color:var(--muted);margin-top:13px;max-width:none}
+.page-prices .prices-amount .prices-verified{font:400 11px/1.5 Manrope,sans-serif;color:var(--muted);margin-top:12px;max-width:none}
+.page-prices .prices-row-actions{display:flex;flex-direction:column;align-items:stretch;gap:8px;min-width:0}
+.page-prices .prices-row-actions .button{font-size:23px;padding:12px 13px;gap:9px;min-height:57px;line-height:1.05}
+.page-prices .prices-row-actions .text-link{font-size:13px;line-height:1.4;min-height:44px;align-self:start;gap:8px}
+.page-prices .prices-saving{grid-column:1/-1;font-size:14px;color:var(--accent-hover)}
+.page-prices .prices-combo-note{display:flex;align-items:center;gap:28px;flex-wrap:wrap;padding:28px 0;border-bottom:1px solid var(--line);scroll-margin-top:calc(var(--header) + 20px)}
+.page-prices .prices-combo-note>div{flex:1;min-width:290px}
+.page-prices .prices-combo-note h3{font-size:32px;line-height:1.1}
+.page-prices .prices-combo-note p{font-size:15px;color:var(--muted);max-width:55ch;margin-top:10px}
+.page-prices .prices-combo-note .button{font-size:24px;min-height:58px;padding-inline:25px}
+.page-prices .prices-combo-note>.text-link{font-size:14px}
+.page-prices .prices-conditions{padding-block:72px}
+.page-prices .prices-conditions-list{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:45px;margin:32px 0 22px}
+.page-prices .prices-conditions-list li{padding-top:20px;border-top:1px solid var(--line)}
+.page-prices .prices-conditions-list li>span{font:italic 26px/1 var(--serif);color:var(--accent)}
+.page-prices .prices-conditions-list h3{font-size:32px;line-height:1.1;margin-top:16px}
+.page-prices .prices-conditions-list p{font-size:16px;color:var(--muted);margin-top:13px}
+.page-prices .prices-conditions>.shell>.text-link{font-size:15px;min-height:44px}
+.page-prices .prices-help{padding-block:70px}
+.page-prices .prices-help .master-layout{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:80px}
+.page-prices .prices-help figure{width:100%;max-width:360px;margin:0 16px 14px 0}
+.page-prices .prices-help figcaption{display:flex;flex-direction:column;gap:5px;padding:14px 18px}
+.page-prices .prices-help figcaption strong{font:500 28px/1 var(--serif)}
+.page-prices .prices-help figcaption span{font-size:13px;line-height:1.4}
+.page-prices .prices-help .section-intro{max-width:680px}
+.page-prices .prices-help .button{font-size:26px}
+.page-prices .prices-directions-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}
+.page-prices .prices-disclosure{font:400 14px/1.6 Manrope,sans-serif;color:var(--muted);border-left:1px solid var(--accent);padding-left:16px;margin:24px 0 30px;max-width:80ch}
+.page-prices .prices-direction{min-width:0}
+.page-prices .prices-direction-image{position:relative;display:block;width:100%;aspect-ratio:3/4;border:1px solid var(--line);overflow:hidden}
+.page-prices .prices-direction-image picture,.page-prices .prices-direction-image img{display:block;width:100%;height:100%}
+.page-prices .prices-direction-image img{object-fit:contain;transition:transform .7s var(--ease)}
+.page-prices .prices-direction-image:after{content:'';position:absolute;inset:78% 0 0;background:linear-gradient(transparent,#080a07ed);pointer-events:none}
+.page-prices .prices-image-title{position:absolute;z-index:1;bottom:22px;left:22px;right:20px;font:500 35px/1.05 var(--serif);color:var(--text)}
+.page-prices .prices-direction h3{display:none}
+.page-prices .prices-direction>div>p{font-size:15px;color:var(--muted);margin-block:17px 9px;line-height:1.6}
+.page-prices .prices-direction .text-link{font-size:14px;line-height:1.5;min-height:44px}
+.page-prices .prices-location .contacts-layout{margin-top:35px}
+.page-prices .prices-location .contact-details>p{font-size:16px;max-width:35ch;margin-top:22px}
+.page-prices .prices-location .map-panel{gap:17px}
+.page-prices .prices-location .map-panel .button{font-size:25px;min-height:60px;padding-inline:24px;width:fit-content}
+.page-prices .prices-location .map-panel>.small{font:400 13px/1.6 Manrope,sans-serif!important}
+.page-prices .prices-service-picker{display:block;font:400 13px/1.5 Manrope,sans-serif;color:var(--accent-hover);margin-top:18px}
+.page-prices .prices-service-picker select{display:block;width:100%;background:#1b1c17;color:var(--text);border:1px solid #aa9e7c;border-radius:0;padding:11px 13px;font:400 15px/1.5 Manrope,sans-serif;min-height:48px;margin-top:8px}
+.page-prices .prices-booking-offer{font:400 14px/1.6 Manrope,sans-serif;color:var(--text);border-left:1px solid var(--accent);padding-left:12px;margin-block:14px}
+.page-prices .booking-direct>button{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:5px 12px;min-height:50px;padding:6px 12px;border:1px solid #aa9e7c;border-radius:6px;background:none;color:inherit;font-size:15px}
+.page-prices .booking-direct>button svg{width:23px;height:23px;color:#dfca9f}
+.page-prices .contact-copy-note{font-size:10px;flex-basis:100%;color:#d4cfc4}
+.page-prices #booking-clear{font-size:13px;color:var(--accent-hover);padding:5px 0;min-height:44px}
+.page-prices .booking-call,.page-prices .booking-copy,.page-prices .booking-location{min-height:44px}
+.page-prices .message-details p{overflow-wrap:anywhere}
+.page-prices .desktop-nav a[aria-current=page]{color:var(--accent-hover)}
+@media(hover:hover){.page-prices .prices-row:hover{background:#c8a66e06}.page-prices .prices-direction-image:hover img{transform:scale(1.025)}}
+@media(max-width:1100px){
+ .page-prices .prices-table-heading,.page-prices .prices-row{grid-template-columns:minmax(0,1fr) 130px 170px;gap:22px}
+ .page-prices .prices-table-heading>span:last-child{display:none}
+ .page-prices .prices-row-actions{grid-column:1/-1;flex-direction:row;align-items:center;gap:22px}
+ .page-prices .prices-row-actions .button{min-width:190px}
+ .page-prices .prices-row-actions .text-link{min-height:44px}
+ .page-prices .prices-help .master-layout{gap:40px}
+ .page-prices .prices-directions-grid{gap:22px}
+ .page-prices .prices-image-title{font-size:29px;left:16px;bottom:18px}
+ .page-prices .prices-conditions-list{gap:28px}
+ .page-prices .prices-combo-note>div{flex-basis:100%}
+}
+@media(max-width:700px){
+ .page-prices .prices-intro{padding-block:23px 24px}
+ .page-prices .prices-intro .haircut-breadcrumbs{margin-bottom:18px}
+ .page-prices .prices-intro h1{font-size:clamp(35px,9.4vw,44px);max-width:16ch}
+ .page-prices .prices-lead{font-size:15px;line-height:1.6;margin-top:17px}
+ .page-prices .prices-intro-address{font-size:13px;margin-top:8px}
+ .page-prices .prices-table-heading{display:block;padding-block:16px}
+ .page-prices .prices-table-heading>span{display:none}
+ .page-prices .prices-table-heading h2{font-size:15px}
+ .page-prices .prices-row{display:grid;grid-template-columns:minmax(0,1fr);gap:15px;padding-block:24px}
+ .page-prices .prices-service h3{font-size:30px}
+ .page-prices .prices-service>p{font-size:15px;margin-top:10px}
+ .page-prices .prices-service>.prices-scope-note{font-size:13px}
+ .page-prices .prices-time{grid-row:3;display:flex;gap:10px;align-items:baseline}
+ .page-prices .prices-time dt{font-size:13px;margin:0;flex:none}
+ .page-prices .prices-time dd{font-size:14px;max-width:none}
+ .page-prices .prices-amount{grid-row:2}
+ .page-prices .prices-amount dt{font-size:12px;margin-bottom:5px}
+ .page-prices .prices-amount dd{font-size:30px;max-width:none}
+ .page-prices .prices-amount .prices-condition{font-size:13px;margin-top:10px}
+ .page-prices .prices-row-actions{grid-row:4;grid-column:1;flex-direction:column;align-items:stretch;gap:3px}
+ .page-prices .prices-row-actions .button{min-width:0;width:100%;font-size:25px;min-height:58px}
+ .page-prices .prices-row-actions .text-link{font-size:14px;align-self:start}
+ .page-prices .prices-combo-note{gap:12px;padding-block:26px}
+ .page-prices .prices-combo-note>div{min-width:0}
+ .page-prices .prices-combo-note h3{font-size:30px}
+ .page-prices .prices-combo-note .button{font-size:25px;width:100%;margin-top:8px}
+ .page-prices .prices-combo-note>.text-link{font-size:14px;min-height:44px}
+ .page-prices .prices-conditions{padding-block:60px}
+ .page-prices .prices-conditions-list{grid-template-columns:minmax(0,1fr);gap:25px;margin-top:28px}
+ .page-prices .prices-conditions-list li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:10px 16px;padding-top:21px}
+ .page-prices .prices-conditions-list li>span{grid-row:1/3;font-size:25px;margin-top:4px}
+ .page-prices .prices-conditions-list h3{font-size:31px;margin:0}
+ .page-prices .prices-conditions-list p{font-size:15px;margin:0;grid-column:2}
+ .page-prices .prices-help{padding-block:60px}
+ .page-prices .prices-help .master-layout{display:flex;flex-direction:column;gap:35px;align-items:stretch}
+ .page-prices .prices-help .master-copy{order:-1}
+ .page-prices .prices-help figure{align-self:center;width:80%;max-width:300px;margin-right:15px}
+ .page-prices .prices-help .button{font-size:25px;width:100%;padding-inline:16px}
+ .page-prices .prices-directions-grid{grid-template-columns:minmax(0,1fr);gap:25px}
+ .page-prices .prices-direction{display:grid;grid-template-columns:110px minmax(0,1fr);gap:19px;align-items:center}
+ .page-prices .prices-direction-image{width:110px;aspect-ratio:3/4}
+ .page-prices .prices-image-title{display:none}
+ .page-prices .prices-direction h3{display:block;font:500 29px/1.05 var(--serif);margin:0}
+ .page-prices .prices-direction>div>p{font-size:14px;margin-block:10px 4px}
+ .page-prices .prices-direction .text-link{font-size:13px;gap:8px}
+ .page-prices .prices-direction-image .image-zoom{display:none}
+ .page-prices .prices-direction-image:after{display:none}
+ .page-prices .prices-location .map-panel .button{font-size:24px;width:100%;padding-inline:14px}
+ .page-prices #booking-title{font-size:40px}
+}
+@media(max-width:350px){
+ .page-prices .prices-intro h1{font-size:34px}
+ .page-prices .prices-direction{grid-template-columns:90px minmax(0,1fr);gap:15px}
+ .page-prices .prices-direction-image{width:90px}
+ .page-prices .prices-direction h3{font-size:26px}
+ .page-prices .prices-location .map-panel .button{font-size:21px}
+}
+@media print{
+ .page-prices{background:#fff!important;color:#111!important}
+ .page-prices header,.page-prices footer,.page-prices dialog,.page-prices .sticky-bar,.page-prices .prices-help,.page-prices .prices-directions,.page-prices .prices-location,.page-prices .closing-section,.page-prices .booking-trigger{display:none!important}
+ .page-prices .shell{width:100%;max-width:none}
+ .page-prices .prices-row{break-inside:avoid;grid-template-columns:1fr 150px 200px}
+ .page-prices main *{color:#111!important;text-shadow:none!important;background:none!important}
+ .page-prices .prices-row-actions{display:none}
+}
+@media(min-width:1101px){.page-prices .prices-row-actions .button{font-size:22px;padding-inline:10px;gap:8px}}
+.page-prices .prices-direction-image[hidden]{display:none}
+.page-prices .prices-direction.image-unavailable{display:block}
+.page-prices .prices-direction.image-unavailable h3{display:block;font:500 30px/1.1 var(--serif)}

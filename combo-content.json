@@ -6,15 +6,30 @@
   "services": [
     {
       "id": "mens-haircut",
-      "name": "Мужская стрижка"
+      "name": "Мужская стрижка",
+      "priceKnown": false,
+      "priceText": "Уточнить стоимость",
+      "durationKnown": false,
+      "durationText": "Время согласуем при записи",
+      "condition": null
     },
     {
       "id": "beard",
-      "name": "Оформление бороды"
+      "name": "Оформление бороды",
+      "priceKnown": false,
+      "priceText": "Уточнить стоимость",
+      "durationKnown": false,
+      "durationText": "Время согласуем при записи",
+      "condition": null
     },
     {
       "id": "haircut-beard",
-      "name": "Стрижка + борода"
+      "name": "Стрижка + борода",
+      "priceKnown": false,
+      "priceText": "Уточнить стоимость",
+      "durationKnown": false,
+      "durationText": "Время согласуем при записи",
+      "condition": null
     }
   ],
   "styles": [
