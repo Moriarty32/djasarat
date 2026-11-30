@@ -1,0 +1,143 @@
+/* Beard-only composition. Shared service typography lives in service.css. */
+.page-beard .beard-price{background:var(--ink);border-block:1px solid var(--line)}
+.page-beard .beard-price-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(35px,6vw,90px);margin-top:44px}
+.page-beard .beard-offer{display:flex;flex-direction:column;align-items:start;border-block:1px solid var(--line);padding-block:34px;min-width:0}
+.page-beard .beard-offer h3{font-size:43px;line-height:1.1}
+.page-beard .beard-offer-price{font:500 clamp(30px,2.8vw,42px)/1.12 var(--serif);color:var(--accent-hover);margin-top:24px;max-width:20ch}
+.page-beard .beard-offer-duration{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--muted);margin-top:16px}
+.page-beard .beard-offer-duration .ref-icon{width:27px;height:27px}
+.page-beard .beard-offer>p{font-size:17px;color:var(--muted);max-width:48ch;margin-top:24px}
+.page-beard .beard-offer>.beard-conditions{font-size:14px;border-left:1px solid var(--accent);padding-left:16px;margin-block:20px 28px}
+.page-beard .beard-offer>.text-link{font-size:15px;margin-top:12px}
+.page-beard .beard-intents{min-width:0}
+.page-beard .beard-intents>p:first-child{font-size:14px;color:var(--accent-hover);margin-bottom:20px;letter-spacing:.04em}
+.page-beard .beard-intent{padding:22px 24px;border:1px solid transparent;border-top-color:var(--line);transition:background .25s,border-color .25s}
+.page-beard .beard-intent:has([aria-pressed=true]){border-color:var(--accent);background:#c8a66e0a}
+.page-beard .beard-intent h3{font-size:34px;line-height:1.1}
+.page-beard .beard-intent p{font-size:16px;color:var(--muted);margin-top:12px;max-width:43ch}
+.page-beard .beard-intent button{display:flex;align-items:center;justify-content:space-between;gap:16px;background:none;font-size:13px;color:var(--accent-hover);min-height:44px;padding:8px 0;margin-top:10px;text-align:left}
+.page-beard .intent-check{display:grid;place-items:center;width:24px;height:24px;border:1px solid #c8a66e88;border-radius:50%;font:400 18px/1 Manrope,sans-serif}
+.page-beard [aria-pressed=true] .intent-check{background:var(--accent);color:var(--ink)}
+.page-beard .beard-intent-note{font-size:13px;color:var(--muted);margin-top:18px;padding-inline:24px;max-width:52ch}
+.page-beard .beard-gallery .gallery-grid{margin-top:34px;gap:24px}
+.page-beard .beard-gallery .style-card>.image-open{margin:0}
+.page-beard .beard-gallery .haircut-card-caption{bottom:18px;gap:8px}
+.page-beard .beard-gallery .haircut-card-title{font-size:clamp(27px,2.4vw,34px)}
+.page-beard .beard-gallery .image-open:after{inset:63% 0 0;background:linear-gradient(transparent,#080a07c7 45%,#080a07f5)}
+.page-beard .beard-gallery-after{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:24px}
+.page-beard .beard-gallery-after p{font-size:16px;color:var(--muted);max-width:60ch}
+.page-beard .beard-gallery-after .text-link{font-size:16px;flex:none}
+.page-beard .beard-details-grid{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(35px,5vw,75px);align-items:center}
+.page-beard .beard-detail-photo{position:relative;margin:0 12px 0 0;min-width:0}
+.page-beard .beard-detail-photo>img{width:100%;aspect-ratio:1;object-fit:contain;border:1px solid #c8a66e99}
+.page-beard .beard-detail-photo:before{content:'';position:absolute;inset:12px -12px 62px 12px;border:1px solid #c8a66e66;pointer-events:none;z-index:-1}
+.page-beard .beard-detail-photo figcaption{font-size:13px;line-height:1.6;color:var(--muted);margin-top:24px}
+.page-beard .beard-detail-markers{position:absolute;inset:0 0 auto;aspect-ratio:1;pointer-events:none}
+.page-beard .beard-detail-markers span{position:absolute;display:grid;place-items:center;width:32px;height:32px;border:1px solid #f4eee4bb;background:#151613aa;color:#f4eee4;font:500 15px/1 Manrope,sans-serif;border-radius:50%;opacity:.55;transition:opacity .25s,background .25s,box-shadow .25s}
+.page-beard [data-marker=length]{left:48%;top:68%}.page-beard [data-marker=shape]{left:72%;top:51%}.page-beard [data-marker=contour]{left:39%;top:45%}
+.page-beard .beard-detail-markers span.is-active{opacity:1;background:var(--accent);color:var(--ink);border-color:var(--accent);box-shadow:0 0 0 7px #c8a66e22}
+.page-beard .beard-detail-rows{margin-top:28px}
+.page-beard .beard-detail-row{padding-block:18px;border-top:1px solid var(--line)}
+.page-beard .beard-detail-row h3{font-size:31px;line-height:1.1}
+.page-beard .beard-detail-row button{display:flex;align-items:center;gap:22px;min-height:44px;padding:0;text-align:left;font:inherit;color:inherit;background:none}
+.page-beard .beard-detail-row button>span{color:var(--muted);font-size:26px;transition:color .2s}
+.page-beard .beard-detail-row button[aria-pressed=true]>span{color:var(--accent-hover)}
+.page-beard .beard-detail-row p{font-size:15px;color:var(--muted);margin:8px 0 0 51px;max-width:48ch}
+.page-beard .beard-detail-note{font-size:15px;color:var(--muted);margin-block:20px 28px}
+.page-beard .haircut-master figcaption{display:flex;flex-direction:column;gap:6px}
+.page-beard .haircut-master figcaption strong{font:500 30px/1 var(--serif)}
+.page-beard .haircut-master figcaption>span{font:400 13px/1.5 Manrope,sans-serif}
+.page-beard .beard-process-note{font-size:15px;color:var(--muted);margin-top:24px}
+.page-beard .beard-process .haircut-process-list h3{min-height:2.1em}
+.page-beard .beard-location-panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:70px;border:1px solid var(--accent);outline:1px solid #c8a66e55;outline-offset:7px;background:radial-gradient(ellipse at top left,#c8a66e12,transparent 70%),#1b1c17;padding:clamp(28px,4vw,60px);margin:50px 8px 0}
+.page-beard .beard-location-city{display:flex;align-items:center;gap:12px;color:var(--accent-hover);font-size:16px}
+.page-beard .beard-location-city .ref-icon{width:36px;height:36px}
+.page-beard .beard-location-copy h3{font-size:40px;line-height:1.1;margin-block:22px}
+.page-beard .beard-location-panel p{font-size:16px;color:var(--muted);line-height:1.65}
+.page-beard .beard-location-copy .button{font-size:25px;padding-inline:22px;margin-top:30px}
+.page-beard .beard-location-copy>button{display:block;font-size:15px;margin-top:10px}
+.page-beard .beard-location-help{border-left:1px solid var(--line);padding-left:60px;display:flex;align-items:start;flex-direction:column;justify-content:center;min-width:0}
+.page-beard .beard-contact-label{font-size:14px;color:var(--accent-hover);margin-bottom:20px}
+.page-beard .beard-location-help .contact-phone{font-size:38px;line-height:1.2;white-space:nowrap;margin-bottom:26px}
+.page-beard .beard-location-help .text-link{font-size:16px;margin-top:15px}
+.page-beard .beard-location-help .beard-map-note{font-size:13px;border-top:1px solid var(--line);padding-top:22px;margin-top:25px}
+.page-beard .beard-closing .section-label{font-size:15px;max-width:420px}
+.page-beard .booking-reference .booking-intro{line-height:1.5}
+.page-beard .booking-reference .booking-intro>strong{font-size:17px;color:var(--accent-hover);font-weight:500}
+.page-beard .booking-direct>button{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:5px 12px;min-height:50px;padding:6px 12px;border:1px solid #aa9e7c;border-radius:6px;font:400 15px/1.2 Manrope,sans-serif;background:none;color:inherit;transition:background .2s,border-color .2s}
+.page-beard .booking-direct>button:hover{background:#b69b661a;border-color:#d6b278}
+.page-beard .booking-direct>button svg{width:23px;height:23px;color:#dfca9f;flex:none}
+.page-beard .contact-copy-note{font-size:10px;flex-basis:100%;color:#d4cfc4}
+.page-beard #booking-clear{font-size:12px;color:var(--accent-hover);padding:4px 0;min-height:36px}
+.page-beard .message-details p{font-size:14px;line-height:1.6;overflow-wrap:anywhere}
+.page-beard .message-details button{font-size:13px}
+.page-beard .footer-messengers>button{font:inherit;font-size:18px}
+@media(max-width:1100px){
+ .page-beard .beard-price-grid,.page-beard .beard-details-grid{gap:36px}
+ .page-beard .beard-gallery .haircut-card-title{font-size:36px}
+ .page-beard .beard-location-panel{gap:35px;padding:32px}
+ .page-beard .beard-location-help{padding-left:30px}
+ .page-beard .beard-location-help .contact-phone{font-size:30px}
+ .page-beard .beard-location-copy .button{font-size:23px}
+}
+@media(max-width:700px){
+ .page-beard .beard-price-grid,.page-beard .beard-details-grid{grid-template-columns:minmax(0,1fr);gap:35px;margin-top:30px}
+ .page-beard .beard-offer h3{font-size:37px}
+ .page-beard .beard-offer-price{font-size:34px}
+ .page-beard .beard-offer-duration{font-size:14px}
+ .page-beard .beard-offer>p{font-size:16px}
+ .page-beard .beard-offer .button{width:100%;font-size:25px;padding-inline:16px}
+ .page-beard .beard-intent{padding-inline:18px}
+ .page-beard .beard-intent h3{font-size:32px}
+ .page-beard .beard-intent-note{padding-inline:18px}
+ .page-beard .beard-gallery .gallery-grid{gap:18px 14px}
+ .page-beard .beard-gallery .haircut-card-caption{bottom:12px;gap:0}
+ .page-beard .beard-gallery .haircut-card-caption small{display:none}
+ .page-beard .beard-gallery .haircut-card-title{font-size:24px;line-height:1}
+ .page-beard .beard-gallery .haircut-card-description{display:none}
+ .page-beard .beard-gallery .image-open:after{inset:70% 0 0}
+ .page-beard .beard-gallery-after{align-items:start;flex-direction:column;gap:10px}
+ .page-beard .beard-gallery-after p{font-size:15px}
+ .page-beard .beard-detail-markers{display:none}
+ .page-beard .beard-detail-photo{margin-right:12px}
+ .page-beard .beard-details-grid{margin-top:0;gap:38px}
+ .page-beard .beard-detail-row p{font-size:15px;margin-left:0}
+ .page-beard .beard-detail-note{font-size:15px}
+ .page-beard .beard-details .button{font-size:25px;padding-inline:20px}
+ .page-beard .beard-process .haircut-process-list h3{min-height:0}
+ .page-beard .beard-location-panel{grid-template-columns:minmax(0,1fr);padding:26px 22px;gap:32px;margin-top:35px}
+ .page-beard .beard-location-copy h3{font-size:36px}
+ .page-beard .beard-location-copy .button{font-size:24px;width:100%;padding-inline:14px}
+ .page-beard .beard-location-help{border:0;border-top:1px solid var(--line);padding:28px 0 0}
+ .page-beard .beard-location-help .contact-phone{font-size:33px}
+ .page-beard .beard-closing .section-label{font-size:13px}
+ .page-beard #booking-title{font-size:43px}
+ .page-beard .footer-messengers>button{font-size:15px;text-align:left}
+}
+@media(max-width:360px){
+ .page-beard .beard-gallery .gallery-grid{grid-template-columns:minmax(0,1fr)}
+ .page-beard .beard-gallery .haircut-card-caption small{display:block;font-size:12px;margin-bottom:7px}
+ .page-beard .beard-gallery .haircut-card-title{font-size:35px}
+ .page-beard .beard-gallery .haircut-card-description{display:block;font-size:14px;margin-top:7px}
+ .page-beard .beard-offer .button{font-size:23px}
+ .page-beard .beard-location-copy .button{font-size:21px}
+ .page-beard .beard-location-help .contact-phone{font-size:29px}
+ .page-beard .beard-related .button{font-size:21px;gap:12px}
+}
+.page-beard [data-marker=length]{left:52%;top:61%}
+.page-beard .booking-reference .booking-intro>strong{display:block;margin-bottom:5px}
+.page-beard .lightbox{background:linear-gradient(#151613ed,#151613ed),url('assets/ref-leather.webp') center/cover}
+.page-beard .lightbox .close-dialog{width:44px;height:44px;border:1px solid var(--accent);background:var(--ink);font-size:26px}
+@media(max-width:700px){
+ .page-beard .lightbox{padding:20px}
+ .page-beard .lightbox .dialog-top{margin-bottom:12px}
+ .page-beard .lightbox-content{gap:14px}
+ .page-beard .lightbox-content>img{height:34dvh;max-height:310px;aspect-ratio:3/4;object-fit:contain}
+ .page-beard .lightbox-content p{font-size:14px;line-height:1.5;margin-top:10px}
+ .page-beard .lightbox-content .small{font-size:13px;line-height:1.5}
+ .page-beard #lightbox-title{font-size:32px;line-height:1.05}
+ .page-beard #lightbox-booking{font-size:22px;min-height:56px;padding:9px 12px;gap:12px;margin-top:15px}
+ .page-beard .lightbox-controls{margin-top:14px}
+ .page-beard .lightbox-controls button{width:44px;height:44px}
+}
+.page-beard .booking-call,.page-beard .booking-copy,.page-beard .booking-location,.page-beard #booking-clear{min-height:44px}

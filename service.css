@@ -1,0 +1,293 @@
+/* Page 2 additions. The homepage cascade remains unchanged. */
+.service-page main{font-size:18px}
+.service-page main p{line-height:1.65}
+.service-page main h2{font-size:clamp(44px,4.5vw,70px);line-height:1.04}
+.service-page .section{padding-block:clamp(64px,7vw,110px)}
+.service-page .section-intro{max-width:920px}
+.service-page .section-intro>p{max-width:58ch;font-size:18px;margin-top:24px;color:var(--muted)}
+.service-page .section-label{font-size:18px;margin-bottom:26px;color:var(--accent)!important;max-width:640px}
+.service-page .section-label:after{background:var(--accent);opacity:.5}
+.service-page .button{font-size:clamp(23px,2vw,28px);min-height:64px;white-space:normal;text-align:center}
+.service-page .header .button{font-family:Manrope,sans-serif;font-size:17px;min-height:56px;white-space:nowrap}
+.service-page .desktop-nav [aria-current=page],.service-page .menu-dialog [aria-current=page]{color:var(--accent-hover)}
+.service-page .hero--service{padding-block:34px 38px;min-height:760px;align-items:center}
+.service-page .hero--service .hero-copy{width:55%;max-width:730px;padding:0;position:relative;z-index:1}
+.service-page .hero--service h1{font-size:clamp(56px,5.5vw,84px);max-width:none;line-height:.98}
+.service-page .hero--service .eyebrow{font-size:13px;margin-bottom:18px;color:var(--accent-hover)}
+.service-page .haircut-breadcrumbs{display:flex;flex-wrap:wrap;gap:9px;font-size:13px;line-height:1.5;color:var(--muted);margin-bottom:28px}
+.service-page .haircut-breadcrumbs a{text-decoration:none;min-height:26px}
+.service-page .haircut-breadcrumbs a:hover{text-decoration:underline}
+.service-page .hero--service .hero-statement{font-size:29px;margin-top:22px;line-height:1.2}
+.service-page .hero--service .hero-description{font-size:17px;max-width:49ch;margin-top:18px;line-height:1.6}
+.service-page .hero--service .hero-photo{inset:0;position:absolute;min-height:0;height:100%;overflow:hidden;z-index:-1}
+.service-page .hero--service .hero-photo picture{display:block;width:100%;height:100%}
+.service-page .hero--service .hero-photo img{width:100%;height:100%;object-fit:contain;object-position:right top;animation:none;transform:none}
+.service-page .hero--service .hero-photo:after{background:linear-gradient(90deg,var(--ink) 0%,#151613f2 20%,#151613ca 40%,#15161322 63%,transparent 80%),linear-gradient(0deg,var(--ink),transparent 16%)}
+.service-page .hero--service .hero-photo figcaption{position:absolute;bottom:34px;right:max(56px,calc((100vw - 1320px)/2));left:auto;font-size:15px;padding:0;background:none;color:var(--text)}
+.service-page .haircut-offer{display:flex;flex-wrap:wrap;align-items:center;gap:7px 22px;margin-top:23px;padding-block:17px;border-block:1px solid #c8a66e66;max-width:590px}
+.service-page .haircut-offer strong{font-family:var(--serif);font-size:29px;font-weight:500;color:var(--accent-hover);line-height:1.1;flex-basis:100%}
+.service-page .haircut-offer>span,.service-page .haircut-price-action>span{display:flex;align-items:center;gap:8px;font-size:14px;line-height:1.5;color:var(--muted)}
+.service-page .haircut-offer .ref-icon,.service-page .haircut-price-action .ref-icon{width:24px;height:24px;flex:none}
+.service-page .haircut-offer>a{font-size:13px;min-height:30px;display:inline-flex;align-items:center}
+.service-page .hero--service .hero-actions{margin-top:22px;gap:15px 24px;flex-wrap:wrap;align-items:center;flex-direction:row}
+.service-page .hero--service .hero-actions .text-link{font-size:16px;min-height:44px}
+.service-page .hero--service .hero-note{font-size:13px;margin-top:11px}
+.service-page .hero--service .hero-address{display:flex;align-items:center;gap:9px 12px;flex-wrap:wrap;font-size:15px;line-height:1.4;margin-top:20px;max-width:600px}
+.service-page .hero--service .hero-address>span{font-size:13px}
+.service-page .haircut-local{display:flex;flex-wrap:wrap;gap:8px 38px;padding-block:18px;border-block:1px solid var(--line)}
+.service-page .haircut-local a{font-size:14px;min-height:40px;display:flex;align-items:center;text-decoration:none}
+.service-page .haircut-local a:hover{color:var(--accent-hover)}
+.service-page .haircut-price{background:var(--ink)}
+.service-page .haircut-price-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:60px;padding-block:38px;margin-top:40px;border-block:1px solid var(--line)}
+.service-page .haircut-price-row h3{font-size:44px;line-height:1.1}
+.service-page .haircut-price-row p{font-size:17px;color:var(--muted);margin-top:16px;max-width:49ch}
+.service-page .haircut-price-row h4{font-size:15px;font-weight:600;margin:28px 0 0}
+.service-page .haircut-price-action{display:flex;flex-direction:column;align-items:start;gap:18px;justify-content:center}
+.service-page .haircut-price-action>strong{font:500 clamp(32px,3vw,44px)/1.12 var(--serif);color:var(--accent-hover);max-width:15ch}
+.service-page .haircut-price-action>.button{margin-top:9px}
+.service-page .haircut-price-note{display:flex;gap:40px;align-items:center;justify-content:space-between;margin-top:26px}
+.service-page .haircut-price-note p{font-size:15px;max-width:72ch;color:var(--muted)}
+.service-page .haircut-price-note a{flex:none;font-size:15px}
+.service-page .haircut-gallery,.service-page .haircut-faq{background:#1b1c17;color:var(--text);border-block:1px solid var(--line)}
+.service-page .gallery-disclosure{max-width:80ch;font-size:14px!important;color:var(--muted)!important;border-left:1px solid var(--accent);padding-left:16px;line-height:1.6;margin:26px 0}
+.service-page .filters{margin-block:26px 32px;gap:8px;flex-wrap:wrap}
+.service-page .filters button{font-size:14px;min-height:44px;border:1px solid var(--line);border-radius:0;color:var(--text);background:transparent;padding:9px 18px}
+.service-page .filters button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--ink)}
+.service-page .gallery-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 22px}
+.service-page .style-card{scroll-margin-top:calc(var(--header) + 24px)}
+.service-page .style-card>.image-open{position:relative;width:100%;aspect-ratio:3/4;border:1px solid #c8a66e66;isolation:isolate;overflow:hidden;background:#23231d;border-radius:0;padding:0;text-align:left;color:var(--text)}
+.service-page .image-open picture,.service-page .image-open img{width:100%;height:100%;display:block}
+.service-page .image-open img{object-fit:cover;aspect-ratio:3/4;transition:transform 1s var(--ease)}
+.service-page .image-open:after{content:'';position:absolute;inset:45% 0 0;background:linear-gradient(transparent,#0a0b08a0 48%,#0a0b08e8);z-index:0;pointer-events:none}
+.service-page .image-open:hover img,.service-page .image-open:focus-visible img{transform:scale(1.025)}
+.service-page .haircut-card-caption{position:absolute;bottom:18px;left:17px;right:17px;z-index:1;display:flex;flex-direction:column;gap:7px;transform:none;font-family:Manrope,sans-serif;pointer-events:none}
+.service-page .haircut-card-caption small{font-size:11px;line-height:1.4;color:#e2d2b5}
+.service-page .haircut-card-title{font:500 clamp(25px,2.3vw,34px)/.98 var(--serif);letter-spacing:-.025em}
+.service-page .haircut-card-description{font-size:12px;line-height:1.4;max-width:23ch;color:#e3e0d4}
+.service-page .image-zoom{right:12px;top:12px;bottom:auto;width:34px;height:34px;background:#171a18aa;color:var(--text);border:1px solid #c8a66e88}
+.service-page .style-card>.text-link{font-size:14px;margin-top:8px;align-self:start;min-height:44px}
+.service-page .gallery-footer{color:var(--muted);margin-top:24px;font-size:14px}
+.service-page .gallery-help{font-size:14px;color:var(--muted);max-width:78ch;margin-top:20px}
+.service-page .haircut-choice{background:var(--ink)}
+.service-page .haircut-choice-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:center;gap:70px}
+.service-page .haircut-choice-grid>figure{position:relative;margin:18px 10px 10px 0}
+.service-page .haircut-choice-grid>figure:before{content:'';position:absolute;inset:12px -12px -12px 12px;border:1px solid var(--accent);z-index:-1}
+.service-page .haircut-choice-grid>figure img{width:100%;aspect-ratio:4/3;object-fit:cover;border:1px solid var(--line)}
+.service-page .haircut-choice-grid figcaption{font:500 30px/1.1 var(--serif);color:var(--accent-hover);padding-top:20px}
+.service-page .haircut-choice-list{margin:28px 0 32px}
+.service-page .haircut-choice-list>div{display:grid;grid-template-columns:130px minmax(0,1fr);gap:18px;padding-block:15px;border-top:1px solid var(--line)}
+.service-page .haircut-choice-list dt{font-size:15px;color:var(--accent-hover)}
+.service-page .haircut-choice-list dd{font-size:15px;color:var(--muted);margin:0}
+.service-page .haircut-process{padding-top:90px}
+.service-page .haircut-process>p{font-size:16px;color:var(--muted);margin-top:24px}
+.service-page .haircut-process-list{list-style:none;padding:0;margin:38px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+.service-page .haircut-process-list li{border-top:1px solid var(--accent);padding-top:20px;min-width:0}
+.service-page .haircut-process-list li>span{font:400 48px/1 var(--serif);color:var(--accent)}
+.service-page .haircut-process-list h3{font-size:31px;line-height:1.05;margin-top:18px;min-height:2.1em}
+.service-page .haircut-process-list p{font-size:15px;color:var(--muted);margin-top:12px}
+.service-page .haircut-master{background:var(--ink) url('assets/ref-leather.webp') center/cover}
+.service-page .haircut-master .master-layout{padding:0;gap:80px;align-items:center;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+.service-page .haircut-master figure{position:relative;max-width:500px;margin:0 16px 16px 0}
+.service-page .haircut-master figure:after{content:'';position:absolute;inset:14px -14px -14px 14px;border:1px solid var(--accent);z-index:0;pointer-events:none}
+.service-page .haircut-master figure img{aspect-ratio:4/5;width:100%;height:auto;object-fit:contain;max-height:none}
+.service-page .haircut-master figcaption{position:relative;z-index:1;font-size:20px;padding:16px 24px;background:#1b1c17;border:1px solid var(--accent);margin:-30px 20px 0}
+.service-page .haircut-master .master-copy{padding:0;position:static}
+.service-page .haircut-master .master-copy>p{font-size:17px;color:var(--muted);margin-top:24px}
+.service-page .haircut-master .master-copy .button{margin-top:30px}
+.service-page .haircut-master .master-copy>.text-link{display:flex;width:fit-content;font-size:15px;margin-top:12px}
+.service-page .haircut-beard{padding-block:48px;background:#20211b;border-block:1px solid var(--line)}
+.service-page .haircut-beard>.shell{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:50px;align-items:center}
+.service-page .haircut-beard h2{font-size:38px}
+.service-page .haircut-beard p{font-size:16px;color:var(--muted);margin-top:16px;max-width:54ch}
+.service-page .haircut-beard>.shell>div:last-child{display:flex;align-items:start;flex-direction:column;gap:12px}
+.service-page .haircut-beard .text-link{font-size:16px}
+.service-page .haircut-beard .button{font-size:23px;padding-inline:24px}
+.service-page .haircut-faq .faq-layout{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:64px}
+.service-page .haircut-faq .faq-list summary{font:500 27px/1.25 var(--serif);color:var(--text);min-height:76px}
+.service-page .haircut-faq .faq-list summary span{font:400 20px/1 Manrope,sans-serif;flex:none;color:var(--accent)}
+.service-page .haircut-faq .faq-list p{font-size:16px;color:var(--muted);max-width:none}
+.service-page .haircut-faq .faq-list details{border-color:var(--line)}
+.service-page .haircut-faq .faq-layout>div>p{font-size:16px;color:var(--muted)}
+.service-page .haircut-faq .text-link{font-size:16px}
+.service-page .haircut-contacts{background:var(--ink);color:var(--text)}
+.service-page .haircut-contacts .contacts-layout{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:60px;margin-top:40px}
+.service-page .haircut-contacts .contact-details h3{font-size:55px}
+.service-page .haircut-contacts .contact-details p{font-size:16px;color:var(--muted)}
+.service-page .haircut-contacts .contact-city{color:var(--accent-hover)}
+.service-page .haircut-contacts .contact-phone{font-size:36px;margin-top:22px;display:block}
+.service-page .haircut-contacts .contact-actions{gap:12px;margin-top:26px;flex-direction:column;align-items:start}
+.service-page .haircut-contacts .button{font-size:24px;padding-inline:24px}
+.service-page .haircut-contacts .text-link{font-size:15px}
+.service-page .haircut-contacts .map-panel{border:1px solid var(--accent);background:radial-gradient(ellipse at top right,#c8a66e12,transparent 65%),#1d1e18;color:var(--text);padding:44px;min-height:360px;display:flex;flex-direction:column;justify-content:center}
+.service-page .haircut-contacts .map-panel h3{font-size:43px;line-height:1.1}
+.service-page .haircut-contacts .map-panel p{font-size:16px;color:var(--muted);max-width:46ch}
+.service-page .haircut-contacts .map-panel .small{font-size:13px}
+.service-page .haircut-contacts .map-symbol{margin-bottom:20px}
+.service-page .haircut-closing{padding-block:60px}
+.service-page .haircut-closing .closing-inner{padding:52px 44px;border:1px solid var(--accent);outline:1px solid #c8a66e55;outline-offset:7px;gap:45px;background:radial-gradient(ellipse at top left,#c8a66e12,transparent 70%),#151613}
+.service-page .haircut-closing h2{font-size:clamp(44px,4.2vw,64px)}
+.service-page .haircut-closing p{font-size:17px;max-width:48ch}
+.service-page .haircut-closing .closing-actions{flex:none;width:40%;max-width:430px;align-items:start}
+.service-page .haircut-closing .closing-actions>a:not(.button),.service-page .haircut-closing .closing-actions>span{font-size:15px}
+.service-page .haircut-closing .button{padding-inline:24px}
+.service-page .booking-reference h2{font-size:43px;line-height:.98}
+.service-page .booking-divider{margin-top:20px}
+.service-page .haircut-demo{margin-top:18px;border-top:1px solid #817249;padding-top:12px}
+.service-page .haircut-demo>summary{font-size:13px;min-height:40px;cursor:pointer;color:#d6b278}
+.service-page .message-details p{font-size:14px;line-height:1.6}
+.service-page .lightbox-content>img{aspect-ratio:3/4;border-radius:0}
+.service-page #lightbox-title{font-size:40px}
+.service-page #lightbox-booking{font-size:24px;padding-inline:22px}
+.service-page [id]{scroll-margin-top:calc(var(--header) + 22px)}
+@media(max-width:1100px){
+ .service-page .hero--service{min-height:740px;padding-inline:36px}
+ .service-page .hero--service .hero-copy{width:62%}
+ .service-page .hero--service h1{font-size:66px}
+ .service-page .hero--service .hero-photo img{object-fit:contain;object-position:right center}
+ .service-page .hero--service .hero-photo:after{background:linear-gradient(90deg,#151613 5%,#151613ed 30%,#15161399 50%,transparent 75%),linear-gradient(0deg,#151613,transparent 20%)}
+ .service-page .gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 24px}
+ .service-page .haircut-card-title{font-size:34px}
+ .service-page .haircut-card-description{font-size:14px}
+ .service-page .haircut-card-caption small{font-size:12px}
+ .service-page .haircut-choice-grid{gap:36px}
+ .service-page .haircut-process-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:35px}
+ .service-page .haircut-process-list h3{min-height:0}
+ .service-page .haircut-master .master-layout{gap:45px}
+ .service-page .haircut-beard>.shell{gap:30px}
+ .service-page .haircut-faq .faq-layout{gap:38px}
+ .service-page .haircut-contacts .contacts-layout{gap:35px}
+ .service-page .haircut-contacts .map-panel{padding:30px}
+ .service-page .haircut-closing .closing-inner{flex-direction:column;align-items:start;padding:36px;gap:30px}
+ .service-page .haircut-closing .closing-actions{width:100%;max-width:none}
+}
+@media(max-width:700px){
+ .service-page main{font-size:16px}
+ .service-page main h2{font-size:46px}
+ .service-page .section-intro>p{font-size:16px}
+ .service-page .section-label{font-size:16px}
+ .service-page .hero--service{display:flex;flex-direction:column;min-height:0;padding:24px 20px 0;overflow:clip;align-items:stretch;background:var(--ink)}
+ .service-page .hero--service .hero-copy{width:100%;max-width:none;padding:0;z-index:2}
+ .service-page .haircut-breadcrumbs{font-size:12px;margin-bottom:20px}
+ .service-page .hero--service .eyebrow{font-size:11px;margin-bottom:16px}
+ .service-page .hero--service h1{font-size:clamp(47px,11.8vw,70px);line-height:.98}
+ .service-page .hero--service .hero-statement{font-size:25px;margin-top:18px}
+ .service-page .hero--service .hero-description{font-size:15px;line-height:1.6;margin-top:16px}
+ .service-page .haircut-offer{margin-top:20px;gap:8px 16px;padding-block:15px}
+ .service-page .haircut-offer strong{font-size:27px}
+ .service-page .haircut-offer>span{font-size:13px}
+ .service-page .hero--service .hero-actions{margin-top:20px;display:flex;flex-direction:column;align-items:start;gap:6px}
+ .service-page .hero--service .hero-actions .button{width:100%;font-size:26px;min-height:60px;padding:12px 16px;gap:18px}
+ .service-page .hero--service .hero-actions .text-link{font-size:15px}
+ .service-page .hero--service .hero-note{font-size:12px;margin-top:5px}
+ .service-page .hero--service .hero-address{margin-top:20px;font-size:14px;gap:8px}
+ .service-page .hero--service .hero-address span{font-size:13px}
+ .service-page .hero--service .hero-photo{position:relative;inset:auto;z-index:0;align-self:center;width:calc(100% + 40px);height:450px;min-height:0;margin-top:24px;max-height:none;overflow:hidden}
+ .service-page .hero--service .hero-photo img{object-fit:contain;object-position:center;animation:none}
+ .service-page .hero--service .hero-photo:after{background:linear-gradient(0deg,#151613,transparent 15%,transparent 90%,#151613)}
+ .service-page .hero--service .hero-photo figcaption{right:20px;bottom:18px;font-size:13px;z-index:2}
+ .service-page .haircut-local{gap:4px 20px;padding-block:14px}
+ .service-page .haircut-local a{font-size:13px}
+ .service-page .haircut-price-row{grid-template-columns:minmax(0,1fr);gap:30px;padding-block:30px;margin-top:28px}
+ .service-page .haircut-price-row h3{font-size:38px}
+ .service-page .haircut-price-row p{font-size:16px}
+ .service-page .haircut-price-action>strong{font-size:36px;max-width:20ch}
+ .service-page .haircut-price-action .button{width:100%;padding-inline:15px;font-size:25px}
+ .service-page .haircut-price-note{flex-direction:column;align-items:start;gap:12px}
+ .service-page .gallery-grid{gap:24px 14px}
+ .service-page .haircut-card-caption{inset:auto 10px 12px;gap:5px}
+ .service-page .haircut-card-title{font-size:26px;line-height:1}
+ .service-page .haircut-card-caption small{font-size:10px}
+ .service-page .haircut-card-description{display:none}
+ .service-page .style-card>.text-link{font-size:13px;gap:7px}
+ .service-page .image-zoom{width:28px;height:28px;top:8px;right:8px}
+ .service-page .image-zoom .arrow-icon{width:16px;height:16px;min-width:16px}
+ .service-page .filters button{font-size:13px;padding-inline:13px}
+ .service-page .gallery-footer{font-size:13px;gap:20px;align-items:center}
+ .service-page .gallery-more{font-size:14px}
+ .service-page .gallery-help{font-size:13px}
+ .service-page .haircut-choice-grid{grid-template-columns:minmax(0,1fr);gap:36px}
+ .service-page .haircut-choice-list>div{grid-template-columns:105px minmax(0,1fr);gap:12px}
+ .service-page .haircut-choice-list dt,.service-page .haircut-choice-list dd{font-size:14px}
+ .service-page .haircut-choice-grid figure{max-width:500px}
+ .service-page .haircut-process{padding-top:64px}
+ .service-page .haircut-process-list{grid-template-columns:minmax(0,1fr);gap:28px}
+ .service-page .haircut-process-list li{display:grid;grid-template-columns:45px minmax(0,1fr);gap:8px 18px;padding-top:18px}
+ .service-page .haircut-process-list li>span{grid-row:1/3;font-size:42px}
+ .service-page .haircut-process-list h3{font-size:31px;margin:0}
+ .service-page .haircut-process-list p{font-size:15px;margin:0;grid-column:2}
+ .service-page .haircut-master .master-layout{grid-template-columns:minmax(0,1fr);gap:45px}
+ .service-page .haircut-master .master-copy>p{font-size:16px}
+ .service-page .haircut-master .master-copy .button{font-size:25px;padding-inline:20px}
+ .service-page .haircut-beard>.shell{grid-template-columns:minmax(0,1fr);gap:22px}
+ .service-page .haircut-beard h2{font-size:36px}
+ .service-page .haircut-beard .button{font-size:22px;padding-inline:16px;gap:18px}
+ .service-page .haircut-faq .faq-layout{grid-template-columns:minmax(0,1fr);gap:30px}
+ .service-page .haircut-faq .faq-list summary{font-size:26px;min-height:78px}
+ .service-page .haircut-faq .faq-list p{font-size:15px}
+ .service-page .haircut-contacts .contacts-layout{grid-template-columns:minmax(0,1fr);gap:35px}
+ .service-page .haircut-contacts .contact-details h3{font-size:48px}
+ .service-page .haircut-contacts .contact-phone{font-size:33px}
+ .service-page .haircut-contacts .map-panel h3{font-size:36px}
+ .service-page .haircut-contacts .map-panel{padding:28px;min-height:350px}
+ .service-page .haircut-closing .closing-inner{padding:27px 23px;max-width:calc(100% - 54px)}
+ .service-page .haircut-closing h2{font-size:43px}
+ .service-page .haircut-closing p{font-size:16px}
+ .service-page .haircut-closing .button{font-size:24px;padding-inline:18px;width:100%}
+ .service-page .haircut-closing .closing-actions>a:not(.button){font-size:14px}
+ .service-page .booking-reference h2{font-size:38px}
+ .service-page .booking-intro{font-size:14px}
+ .service-page .lightbox-content{gap:18px}
+ .service-page .lightbox-content>img{max-height:43dvh}
+ .service-page #lightbox-title{font-size:32px}
+ .service-page #lightbox-booking{font-size:23px;width:100%}
+}
+@media(max-width:350px){
+ .service-page .hero--service{padding-inline:16px}
+ .service-page .hero--service h1{font-size:44px}
+ .service-page .hero--service .hero-actions .button{font-size:24px}
+ .service-page .hero--service .hero-photo{width:calc(100% + 32px);height:400px}
+ .service-page main h2{font-size:40px}
+ .service-page .gallery-grid{grid-template-columns:minmax(0,1fr)}
+ .service-page .haircut-card-title{font-size:35px}
+ .service-page .haircut-card-caption small{font-size:12px}
+ .service-page .haircut-card-description{display:block;font-size:14px}
+ .service-page .haircut-price-action .button{font-size:23px}
+ .service-page .haircut-contacts .contact-phone{font-size:30px}
+ .service-page .haircut-closing .closing-inner{padding-inline:20px}
+ .service-page .haircut-closing .button{font-size:22px;gap:14px}
+}
+@media(prefers-reduced-motion:reduce){.service-page *, .service-page *:before,.service-page *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.service-page .haircut-card-heading{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* Resolve inherited homepage arrangements locally. */
+.service-page .haircut-faq .faq-layout>div:first-child{display:block}
+.service-page .haircut-faq .faq-layout>div>p{margin-top:28px}
+.service-page .haircut-closing .closing-inner{display:flex;align-items:center;justify-content:space-between}
+.service-page .haircut-closing .closing-actions{flex-direction:column;gap:18px;margin-top:0;flex-wrap:nowrap}
+.service-page .haircut-closing .closing-actions>a:not(.button),.service-page .haircut-closing .closing-actions>span{border:0;padding:0;max-width:none}
+.service-page .gallery-more{color:var(--text)}
+.service-page .gallery-more:hover{color:var(--accent-hover)}
+.service-page .gallery-footer:before,.service-page .gallery-footer:after{background:var(--line)}
+.service-page .hero--service h1 br{display:initial}
+@media(min-width:701px){.service-page .hero--service .hero-photo picture{mask-image:linear-gradient(to right,transparent,#000 25%)}}
+@media(max-width:1100px){.service-page .haircut-closing .closing-inner{align-items:start}}
+.service-page .haircut-faq .faq-list details[open] summary>span{font-size:0}
+.service-page .haircut-faq .faq-list details[open] summary>span:after{font-size:24px}
+/* Blend the actual photograph bounds rather than the empty contain area. */
+@media(min-width:1101px){
+ .service-page .hero--service .hero-photo picture{width:auto;height:100%;aspect-ratio:1586/992;margin-left:auto;max-width:none;mask-image:linear-gradient(to right,transparent,#000 32%)}
+ .service-page .hero--service .hero-photo img{max-width:none}
+}
+@media(min-width:701px) and (max-width:1100px){
+ .service-page .hero--service .hero-photo{width:60%;left:auto;right:0}
+ .service-page .hero--service .hero-photo picture{width:100%;height:100%;mask-image:linear-gradient(to right,transparent,#000 37%)}
+ .service-page .hero--service .hero-photo img{object-fit:cover;object-position:50% 0}
+ .service-page .hero--service .hero-photo:after{background:linear-gradient(90deg,#151613b0,transparent 55%),linear-gradient(0deg,#151613,transparent 15%)}
+ .service-page .hero--service .hero-photo figcaption{right:24px}
+}
+.service-page .hero--service .hero-copy>*{animation:none;opacity:1;transform:none}
+@media(min-width:701px) and (max-width:1100px){
+ .service-page .hero--service .hero-photo{width:52%}
+ .service-page .hero--service .hero-photo picture{position:absolute;top:50%;width:100%;height:auto;aspect-ratio:4/5;transform:translateY(-50%);mask-image:linear-gradient(0deg,transparent,#000 18%,#000 87%,transparent)}
+ .service-page .hero--service .hero-photo img{object-fit:contain;object-position:center;aspect-ratio:4/5}
+ .service-page .hero--service .hero-photo:after{background:linear-gradient(90deg,var(--ink),transparent 44%)}
+}
