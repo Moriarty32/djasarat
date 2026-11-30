@@ -8,10 +8,88 @@
    Reference values are the computed styles of the homepage at 1440px:
      h1 64.8 / h2 73.4 / h3 42 / label 25 (serif, uppercase, rule)
      eyebrow 20.7 / section intro 25 / body 21 / button 24.5 (h 70)
+   Section 1b starts the surface rhythm of the homepage on the inner pages:
+   the prices page now runs dark → paper → paper → leather → paper → paper →
+   dark → leather, like the landing page does.
    Loaded after the page stylesheets, so it is the last word in the cascade.
    ========================================================================== */
 
-/* --- 1. Shared surface materials ---------------------------------------- */
+/* --- 1b. Paper sections (prices page) ----------------------------------- */
+/* The homepage alternates leather and paper. On the prices page the catalogue,
+   the conditions, the service directions and the FAQ now sit on the same
+   paper stock as the homepage, while the master block, the address block and
+   the closing band stay dark.
+   Colours are inverted by re-binding the palette custom properties inside the
+   section, so every descendant that already uses var(--text), var(--muted),
+   var(--line) or var(--accent) follows without touching a single rule. */
+body.page-prices main .prices-catalog,
+body.page-prices main .prices-conditions,
+body.page-prices main .prices-directions,
+body.page-prices main .faq-section.haircut-faq {
+  --text: #181a15;
+  --muted: #43473f;
+  --accent: #8f7340;
+  --accent-hover: #755f36;
+  --line: #c9c6b8;
+  --paper-line: #bdb9ab;
+  background-color: var(--paper) !important;
+  background-image:
+    linear-gradient(rgba(244, 238, 227, .6), rgba(244, 238, 227, .6)),
+    url('assets/ref-paper.webp') !important;
+  background-size: auto, 800px !important;
+  color: var(--dark-text) !important;
+  color-scheme: light;
+  border-block: 1px solid #cdc8b8;
+}
+
+/* The catalogue uses the shared .shell width, so it has to be let out to the
+   page edges and padded back; otherwise the paper would sit in a dark frame. */
+body.page-prices main .prices-catalog {
+  width: 100% !important;
+  max-width: none !important;
+  margin-inline: 0 !important;
+  padding-inline: max(56px, calc((100% - 1320px) / 2)) !important;
+}
+
+/* The table header is 12px: the label gold is too light for small type on
+   paper, so this one keeps a darker ink. */
+body.page-prices main .prices-catalog .prices-table-heading h2 {
+  color: #6b5730 !important;
+}
+
+/* Card titles sit on a dark photo scrim, so they keep the light ink even
+   though the section around them is paper. */
+body.page-prices main .prices-direction-image .prices-image-title,
+body.page-prices main .prices-direction-image .image-zoom {
+  color: #f7f1e7 !important;
+}
+
+/* On paper the homepage keeps the label itself in ink and lets only the
+   number carry the gold; at 18px on mobile the gold would drop under 4.5:1. */
+body.page-prices main .prices-catalog .section-label,
+body.page-prices main .prices-conditions .section-label,
+body.page-prices main .prices-directions .section-label,
+body.page-prices main .faq-section .section-label {
+  color: #181a15 !important;
+}
+
+@media (max-width: 1024px) {
+  body.page-prices main .prices-catalog {
+    padding-inline: 24px !important;
+  }
+}
+@media (max-width: 430px) {
+  body.page-prices main .prices-catalog {
+    padding-inline: 20px !important;
+  }
+}
+@media (max-width: 350px) {
+  body.page-prices main .prices-catalog {
+    padding-inline: 16px !important;
+  }
+}
+
+/* --- 1c. Shared surface materials ---------------------------------------- */
 /* The homepage alternates leather (dark) and paper (light) surfaces.
    Secondary pages are dark throughout; the flat dark blocks that stood
    beside textured ones now share the same leather grain. */
