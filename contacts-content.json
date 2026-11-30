@@ -1,0 +1,121 @@
+{
+  "phone": "+79529608805",
+  "display": "+7 (952) 960-88-05",
+  "address": "Брянск, Верхний переулок, 2",
+  "mapUrl": "https://yandex.ru/maps/?text=%D0%91%D1%80%D1%8F%D0%BD%D1%81%D0%BA%2C%20%D0%92%D0%B5%D1%80%D1%85%D0%BD%D0%B8%D0%B9%20%D0%BF%D0%B5%D1%80%D0%B5%D1%83%D0%BB%D0%BE%D0%BA%2C%202",
+  "services": [
+    {
+      "id": "mens-haircut",
+      "name": "Мужская стрижка",
+      "priceKnown": false,
+      "priceText": "Уточнить стоимость",
+      "durationKnown": false,
+      "durationText": "Время согласуем при записи",
+      "condition": null
+    },
+    {
+      "id": "beard",
+      "name": "Оформление бороды",
+      "priceKnown": false,
+      "priceText": "Уточнить стоимость",
+      "durationKnown": false,
+      "durationText": "Время согласуем при записи",
+      "condition": null
+    }
+  ],
+  "styles": [],
+  "page": "contacts",
+  "pageUrl": "https://moriarty32.github.io/djasarat/kontakty/",
+  "locationId": "route",
+  "defaultService": "",
+  "stickyTrigger": ".contact-hub-actions",
+  "contacts": {
+    "fixtureBuild": false,
+    "name": "Джасарат",
+    "phone": "+79529608805",
+    "display": "+7 (952) 960-88-05",
+    "city": "Брянск",
+    "street": "Верхний переулок, 2",
+    "address": "Брянск, Верхний переулок, 2",
+    "url": "https://moriarty32.github.io/djasarat/kontakty/",
+    "points": {
+      "buildingPoint": null,
+      "entrancePoint": null,
+      "arrivalPoint": null
+    },
+    "routes": {
+      "pedestrian": {
+        "mode": "address_search",
+        "level": "address_only",
+        "label": "Найти адрес на карте",
+        "url": "https://yandex.ru/maps/?text=%D0%91%D1%80%D1%8F%D0%BD%D1%81%D0%BA%2C+%D0%92%D0%B5%D1%80%D1%85%D0%BD%D0%B8%D0%B9+%D0%BF%D0%B5%D1%80%D0%B5%D1%83%D0%BB%D0%BE%D0%BA%2C+2",
+        "viewUrl": "https://yandex.ru/maps/?text=%D0%91%D1%80%D1%8F%D0%BD%D1%81%D0%BA%2C+%D0%92%D0%B5%D1%80%D1%85%D0%BD%D0%B8%D0%B9+%D0%BF%D0%B5%D1%80%D0%B5%D1%83%D0%BB%D0%BE%D0%BA%2C+2",
+        "point": null
+      },
+      "auto": {
+        "mode": "address_search",
+        "level": "address_only",
+        "label": "Найти адрес на карте",
+        "url": "https://yandex.ru/maps/?text=%D0%91%D1%80%D1%8F%D0%BD%D1%81%D0%BA%2C+%D0%92%D0%B5%D1%80%D1%85%D0%BD%D0%B8%D0%B9+%D0%BF%D0%B5%D1%80%D0%B5%D1%83%D0%BB%D0%BE%D0%BA%2C+2",
+        "viewUrl": "https://yandex.ru/maps/?text=%D0%91%D1%80%D1%8F%D0%BD%D1%81%D0%BA%2C+%D0%92%D0%B5%D1%80%D1%85%D0%BD%D0%B8%D0%B9+%D0%BF%D0%B5%D1%80%D0%B5%D1%83%D0%BB%D0%BE%D0%BA%2C+2",
+        "point": null
+      },
+      "mt": {
+        "mode": "address_search",
+        "level": "address_only",
+        "label": "Найти адрес на карте",
+        "url": "https://yandex.ru/maps/?text=%D0%91%D1%80%D1%8F%D0%BD%D1%81%D0%BA%2C+%D0%92%D0%B5%D1%80%D1%85%D0%BD%D0%B8%D0%B9+%D0%BF%D0%B5%D1%80%D0%B5%D1%83%D0%BB%D0%BE%D0%BA%2C+2",
+        "viewUrl": "https://yandex.ru/maps/?text=%D0%91%D1%80%D1%8F%D0%BD%D1%81%D0%BA%2C+%D0%92%D0%B5%D1%80%D1%85%D0%BD%D0%B8%D0%B9+%D0%BF%D0%B5%D1%80%D0%B5%D1%83%D0%BB%D0%BE%D0%BA%2C+2",
+        "point": null
+      }
+    },
+    "channels": [
+      {
+        "id": "whatsapp",
+        "name": "WhatsApp",
+        "url": null,
+        "action": "copy",
+        "recipientVerified": false
+      },
+      {
+        "id": "telegram",
+        "name": "Telegram",
+        "url": null,
+        "action": "copy",
+        "recipientVerified": false
+      },
+      {
+        "id": "max",
+        "name": "MAX",
+        "url": null,
+        "action": "copy",
+        "recipientVerified": false
+      }
+    ],
+    "photos": [],
+    "arrivalHints": [],
+    "embed": null,
+    "schedule": null,
+    "advertisingReady": false,
+    "qrEnabled": false
+  },
+  "contactIntents": [
+    {
+      "id": "booking",
+      "label": "Записаться"
+    },
+    {
+      "id": "entrance",
+      "label": "Уточнить вход"
+    },
+    {
+      "id": "reschedule",
+      "label": "Перенести визит"
+    }
+  ],
+  "share": {
+    "title": "Джасарат — контакты",
+    "text": "Джасарат\nБрянск, Верхний переулок, 2\n+7 (952) 960-88-05",
+    "url": "https://moriarty32.github.io/djasarat/kontakty/"
+  }
+}

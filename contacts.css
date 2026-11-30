@@ -1,0 +1,230 @@
+/* Contacts continue the shared design; navigation and footer remain common. */
+.page-contacts .section{padding-block:64px}
+.page-contacts .contacts-intro{padding-block:25px 30px}
+.page-contacts .haircut-breadcrumbs{margin-bottom:25px;line-height:1.6}
+.page-contacts .contacts-intro-layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:60px;align-items:end}
+.page-contacts .contacts-intro .eyebrow{font:400 13px/1.5 Manrope,sans-serif;color:var(--accent-hover);margin:0 0 13px}
+.page-contacts h1{font:500 clamp(47px,4.6vw,65px)/1.02 var(--serif);letter-spacing:-.025em}
+.page-contacts h1 em,.page-contacts h2 em{color:var(--accent);font-weight:400}
+.page-contacts .contacts-intro-layout>p{font-size:17px;line-height:1.7;color:var(--muted);padding-bottom:5px}
+.page-contacts h2{font:500 clamp(43px,4.2vw,60px)/1.05 var(--serif)}
+.page-contacts .section-label,.page-contacts .contacts-kicker{font:400 13px/1.5 Manrope,sans-serif;color:var(--accent-hover)!important;letter-spacing:.045em}
+.page-contacts .section-label{margin-bottom:23px}
+.page-contacts .section-label:after{opacity:.35}
+.page-contacts .contacts-icon{width:24px;height:24px;flex:none}
+.page-contacts .contact-hub{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:50px;padding-block:8px 52px}
+.page-contacts .contact-hub-details{padding-top:12px}
+.page-contacts .contact-hub h2{font-size:clamp(43px,4.1vw,61px);max-width:10ch;line-height:1.02;margin-top:18px}
+.page-contacts .contacts-house{white-space:nowrap}
+.page-contacts address{font-style:normal;margin-top:16px}
+.page-contacts address>p{font:400 17px/1.6 Manrope,sans-serif;color:var(--muted)}
+.page-contacts .contacts-phone{font:500 clamp(22px,2.15vw,31px)/1.4 Manrope,sans-serif;letter-spacing:-.025em;display:flex;align-items:baseline;flex-wrap:wrap;column-gap:.22em;max-width:100%;margin-top:24px;color:var(--text);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;font-variant-numeric:tabular-nums}
+.page-contacts .contacts-phone>span{white-space:nowrap}
+.page-contacts .contacts-hours{font:400 14px/1.7 Manrope,sans-serif;color:var(--muted);margin-top:15px}
+.page-contacts .contact-hub-actions{display:flex;align-items:center;gap:10px 25px;flex-wrap:wrap;margin-top:24px}
+.page-contacts .button{font-size:25px;min-height:60px;padding:11px 23px;gap:14px;min-width:0;max-width:100%;overflow-wrap:anywhere}
+.page-contacts .text-link{font-size:15px;min-height:44px;display:inline-flex;align-items:center;gap:9px;line-height:1.6;text-align:left}
+.page-contacts .text-link:hover{color:var(--accent-hover)}
+.page-contacts .contact-hub-utilities{display:flex;flex-wrap:wrap;gap:3px 25px;margin-top:14px}
+.page-contacts .contact-hub-details>.booking-trigger{color:var(--accent-hover);margin-top:3px}
+.page-contacts .contacts-map-panel{border:1px solid #9b8254;background:radial-gradient(at 100% 0,#c8a66e0a,transparent 60%),#1d1f18;padding:29px 32px 20px;align-self:stretch}
+.page-contacts .contacts-map-surface{min-height:325px;position:relative;display:grid;align-items:center}
+.page-contacts .contacts-map-placeholder>.contacts-icon{width:38px;height:38px;color:var(--accent);margin-bottom:22px}
+.page-contacts .contacts-map-placeholder>.contacts-kicker{display:block}
+.page-contacts .contacts-map-placeholder h3{font:500 clamp(33px,3vw,44px)/1.07 var(--serif);margin-top:18px}
+.page-contacts .contacts-map-placeholder>p{font-size:15px;line-height:1.7;color:var(--muted);max-width:48ch;margin-top:18px}
+.page-contacts .contacts-map-placeholder>.text-link{margin-top:13px;color:var(--accent-hover)}
+.page-contacts .contacts-map-note{font-size:13px;line-height:1.75;color:var(--muted);border-top:1px solid #7d715a80;padding-top:17px;margin-top:19px}
+.page-contacts .contacts-map-note a{text-decoration:underline;text-underline-offset:4px}
+.page-contacts .contacts-route-modes{display:flex;flex-wrap:wrap;gap:8px 24px;padding-top:14px;font-size:14px}
+.page-contacts .contacts-route-modes a{display:inline-flex;align-items:center;gap:7px;min-height:44px;text-decoration:underline;text-underline-offset:4px}
+.page-contacts .contacts-map-surface iframe{width:100%;height:360px;border:0;display:block}
+.page-contacts .contacts-map-activate{margin-top:12px;color:var(--accent-hover)}
+.page-contacts .arrival-guide{border-block:1px solid #74664866;background:#1b1d16}
+.page-contacts .arrival-help,.page-contacts .contacts-channel-layout,.page-contacts .contacts-visit-layout{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:80px;align-items:start}
+.page-contacts .arrival-help>div>p{font-size:17px;line-height:1.75;max-width:48ch;color:var(--muted)}
+.page-contacts .arrival-help>div:last-child{padding-top:6px}
+.page-contacts .arrival-help-actions{display:flex;align-items:center;gap:20px 36px;flex-wrap:wrap;margin-top:22px}
+.page-contacts .arrival-help .contacts-access-note{border-top:1px solid #74664866;margin-top:25px;padding-top:21px;font-size:14px}
+.page-contacts .contacts-lead{font-size:17px;line-height:1.75;color:var(--muted);max-width:48ch;margin-top:22px}
+.page-contacts .contact-channels .contacts-phone{font-size:clamp(21px,2.05vw,29px);margin-top:28px}
+.page-contacts .contacts-master-link{margin-top:14px;display:flex;width:max-content;max-width:100%;color:var(--accent-hover)}
+.page-contacts .contacts-intents{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;border:0;min-width:0;padding:0;margin:0}
+.page-contacts .contacts-intents legend{font-size:13px;color:var(--muted);padding-bottom:15px;line-height:1.6}
+.page-contacts .contacts-intents label{position:relative;cursor:pointer}
+.page-contacts .contacts-intents input{position:absolute;opacity:0;width:1px;height:1px}
+.page-contacts .contacts-intents label>span{display:flex;align-items:center;justify-content:center;padding:12px 10px;text-align:center;border:1px solid var(--line);min-height:58px;font-size:14px;line-height:1.5;transition:background .2s,border-color .2s}
+.page-contacts .contacts-intents input:checked+span{border-color:var(--accent);background:#c8a66e12;color:var(--accent-hover)}
+.page-contacts .contacts-intents input:focus-visible+span{outline:2px solid var(--accent-hover);outline-offset:4px}
+.page-contacts .contacts-intents:disabled label{cursor:default}
+.page-contacts .contacts-message-preview{border-left:1px solid var(--accent);padding-left:18px;margin-top:25px}
+.page-contacts .contacts-message-preview>span{font-size:13px;color:var(--accent-hover)}
+.page-contacts .contacts-message-preview>p{font-size:15px;line-height:1.75;color:var(--muted);margin-top:8px}
+.page-contacts .contacts-message-preview .text-link{font-size:13px;margin-top:4px}
+.page-contacts .contacts-channel-list{margin-top:27px;border-top:1px solid var(--line)}
+.page-contacts .contacts-channel-row{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;border-bottom:1px solid var(--line)}
+.page-contacts .contacts-channel-row h3{font:400 21px/1.4 Manrope,sans-serif;letter-spacing:0}
+.page-contacts .contacts-channel-row p{font-size:14px;color:var(--muted);line-height:1.6;margin-top:5px;font-variant-numeric:tabular-nums}
+.page-contacts .contacts-channel-row>.text-link{font-size:13px}
+.page-contacts .contacts-channel-list+.button{margin-top:25px}
+.page-contacts .contacts-save{border-block:1px solid var(--accent);padding:32px 0;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:80px}
+.page-contacts .contacts-save h2{font-size:44px;margin-top:15px}
+.page-contacts .contacts-save p{font-size:15px;line-height:1.75;color:var(--muted);max-width:42ch;margin-top:14px}
+.page-contacts .contacts-save-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 24px;align-content:start}
+.page-contacts .contacts-save-actions .text-link{font-size:14px}
+.page-contacts .contacts-save-actions>p{grid-column:1/-1;font-size:13px;max-width:none;margin-top:8px}
+.page-contacts .contacts-visit-layout>div>p{font-size:17px;line-height:1.75;color:var(--muted)}
+.page-contacts .contacts-service-links{display:flex;flex-wrap:wrap;gap:8px 25px;margin-top:20px}
+.page-contacts .contacts-service-links a{display:inline-flex;align-items:center;gap:8px;font-size:15px;min-height:44px;text-decoration:underline;text-underline-offset:5px}
+.page-contacts .contacts-visit-layout .contacts-visit-note{font-size:14px;margin-top:24px;padding-top:21px;border-top:1px solid var(--line)}
+.page-contacts .contacts-visit .button{margin-top:24px}
+.page-contacts .contacts-faq{background:#191b15;color:var(--text);border-block:1px solid #74664866}
+.page-contacts .faq-layout{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:80px;align-items:start}
+.page-contacts .faq-layout>div:first-child{display:block}
+.page-contacts .faq-layout h2{margin-top:0}
+.page-contacts .faq-list details{border-color:var(--line)}
+.page-contacts .faq-list summary{font:400 26px/1.3 var(--serif);min-height:66px}
+.page-contacts .faq-list details>p{font-size:16px;line-height:1.75;color:var(--muted)}
+.page-contacts .faq-list details>p .text-link{margin-top:8px}
+.page-contacts .contacts-closing{padding-block:60px}
+.page-contacts .closing-inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:60px;padding:42px;border:1px solid var(--accent);outline:1px solid #c8a66e55;outline-offset:7px;background:radial-gradient(ellipse at top left,#c8a66e12,transparent 70%),#151613}
+.page-contacts .closing-inner h2{font-size:clamp(43px,4.2vw,60px);white-space:normal}
+.page-contacts .closing-inner p{font-size:16px;line-height:1.75;max-width:48ch;margin-top:18px}
+.page-contacts .closing-actions{display:flex;flex-direction:column;align-items:start;gap:15px;margin:0}
+.page-contacts .closing-actions>a:not(.button){border:0;padding:0;font-size:15px}
+.page-contacts .booking-dialog h2{font-size:41px;line-height:1.02;overflow-wrap:anywhere}
+.page-contacts .booking-intro{font-size:15px;line-height:1.7}
+.page-contacts .booking-context{font-size:14px;line-height:1.6}
+.page-contacts #booking-clear{font:400 14px/1.6 Manrope,sans-serif;min-height:44px;display:inline-flex;align-items:center;margin-top:8px}
+.page-contacts .booking-direct{font-size:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,8em),1fr))}
+.page-contacts .booking-direct>button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px 12px;min-height:68px;padding:8px 12px;border:1px solid #aa9e7c;border-radius:6px;background:none;color:inherit;font-size:15px}
+.page-contacts .booking-direct .contact-copy-note{font-size:12px;color:var(--muted);line-height:1.5}
+.page-contacts .booking-divider{white-space:normal;text-align:center}
+.page-contacts .booking-call,.page-contacts .booking-copy,.page-contacts .booking-location,.page-contacts .booking-direct a,.page-contacts .booking-direct button{white-space:normal;overflow-wrap:anywhere;max-width:100%}
+.page-contacts .contacts-copy-fallback{grid-column:1/-1;width:100%;padding:16px;border:1px solid var(--accent);margin-top:18px;background:#25261d}
+.page-contacts .contacts-copy-fallback label{font:400 14px/1.6 Manrope,sans-serif;color:var(--accent-hover)}
+.page-contacts .contacts-copy-fallback textarea{display:block;box-sizing:border-box;width:100%;min-width:0;max-height:200px;margin-top:10px;padding:10px;background:#151613;color:var(--text);border:1px solid var(--line);font:400 15px/1.6 Manrope,sans-serif;resize:vertical}
+.page-contacts .contacts-nojs{font-size:14px;line-height:1.7;color:var(--accent-hover);margin-top:18px}
+.page-contacts .arrival-photo-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:30px;margin-top:35px;align-items:start}
+.page-contacts .arrival-count-1{grid-template-columns:minmax(0,900px)}
+.page-contacts .arrival-photo-grid figure{min-width:0;margin:0}
+.page-contacts .arrival-photo-grid a{display:block}
+.page-contacts .arrival-photo{position:relative}
+.page-contacts .arrival-photo img{width:100%;height:auto;display:block;border:1px solid var(--line)}
+.page-contacts .arrival-marker{position:absolute;transform:translate(-50%,-100%);color:#f4eee3;background:#151613d9;border:1px solid var(--accent);padding:6px}
+.page-contacts .arrival-open{font-size:14px;display:flex;align-items:center;gap:8px;min-height:44px;margin-top:5px}
+.page-contacts .arrival-photo-grid h3{font-size:31px;line-height:1.2;margin-top:14px}
+.page-contacts .arrival-photo-grid h3 span{color:var(--accent);font-size:23px}
+.page-contacts .arrival-photo-grid figcaption p,.page-contacts .contacts-image-error{font-size:16px;line-height:1.75;color:var(--muted);margin-top:12px}
+.page-contacts .contacts-arrival-hints{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:25px 40px;margin-top:35px}
+.page-contacts .contacts-arrival-hints>div{border-top:1px solid var(--line);padding-top:22px}
+.page-contacts .contacts-arrival-hints h3{font-size:32px}
+.page-contacts .contacts-arrival-hints p{font-size:16px;line-height:1.75;color:var(--muted);margin-top:12px}
+.page-contacts .contacts-photo-dialog{width:min(1150px,calc(100% - 32px));max-width:none;max-height:calc(100dvh - 32px);overflow:auto;background:#191b15;color:var(--text);border:1px solid var(--accent);padding:20px}
+.page-contacts .contacts-photo-dialog .dialog-top{display:flex;justify-content:space-between;align-items:center;gap:20px}
+.page-contacts .contacts-photo-dialog h2{font-size:34px}
+.page-contacts .contacts-photo-dialog .close-dialog{position:static;flex:none;width:44px;height:44px;border:1px solid var(--line);background:transparent;color:var(--text);font-size:27px}
+.page-contacts .contacts-photo-stage{height:62dvh;position:relative;display:grid;place-items:center;background:#11120f;overflow:hidden}
+.page-contacts .contacts-photo-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;min-width:0;min-height:0}
+.page-contacts .contacts-photo-dialog p{font-size:15px;line-height:1.7;margin-top:15px}
+.page-contacts .contacts-photo-bottom{display:flex;flex-wrap:wrap;gap:10px 25px;margin-top:16px}
+.page-contacts .contacts-photo-bottom a{font-size:14px;min-height:44px;display:inline-flex;align-items:center;gap:8px;text-decoration:underline;text-underline-offset:5px}
+.page-contacts .contacts-fixture-banner{font-size:15px;line-height:1.6;padding:14px 24px;background:var(--accent);color:var(--ink)}
+.page-contacts [hidden]{display:none!important}
+.page-contacts.contacts-footer-visible .sticky-bar{display:none!important}
+.page-contacts h1,.page-contacts h2,.page-contacts h3,.page-contacts h4{overflow-wrap:anywhere}
+.page-contacts .contact-hub>*,.page-contacts .arrival-help>*,.page-contacts .contacts-channel-layout>*,.page-contacts .contacts-visit-layout>*,.page-contacts .contacts-save>*,.page-contacts .closing-inner>*{min-width:0}
+.page-contacts #route,.page-contacts #entrance,.page-contacts #contact,.page-contacts #visit,.page-contacts #questions{scroll-margin-top:calc(var(--header) + 20px)}
+.page-contacts .reveal-ready{animation:contacts-enter .6s cubic-bezier(.22,1,.36,1) both}
+@keyframes contacts-enter{from{opacity:.6;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media(max-width:1100px){
+ .page-contacts .contact-hub{gap:30px;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+ .page-contacts .contacts-map-panel{padding:25px}
+ .page-contacts .contacts-phone{font-size:26px}
+ .page-contacts .contact-channels .contacts-phone{font-size:24px}
+ .page-contacts .arrival-help,.page-contacts .contacts-channel-layout,.page-contacts .contacts-visit-layout,.page-contacts .contacts-save,.page-contacts .faq-layout{gap:45px}
+ .page-contacts .contacts-save-actions{grid-template-columns:1fr}
+ .page-contacts .contacts-channel-row{align-items:start;flex-wrap:wrap;gap:10px 20px}
+ .page-contacts .closing-inner{gap:30px;padding:32px}
+}
+@media(max-width:800px){
+ .page-contacts .section{padding-block:52px}
+ .page-contacts .contacts-intro-layout{gap:30px;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+ .page-contacts .contacts-intro-layout>p{font-size:16px}
+ .page-contacts .contact-hub{grid-template-columns:1fr;gap:30px}
+ .page-contacts .contact-hub h2{max-width:15ch;font-size:57px}
+ .page-contacts .contacts-map-surface{min-height:280px}
+ .page-contacts .contacts-map-placeholder h3{font-size:42px}
+ .page-contacts .contacts-map-panel{padding:28px}
+ .page-contacts .arrival-help,.page-contacts .contacts-channel-layout,.page-contacts .contacts-visit-layout,.page-contacts .contacts-save,.page-contacts .faq-layout{grid-template-columns:minmax(0,1fr);gap:28px}
+ .page-contacts .contacts-channel-row{flex-wrap:nowrap;align-items:center}
+ .page-contacts .contacts-save-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .page-contacts .closing-inner{grid-template-columns:minmax(0,1fr);gap:28px}
+ .page-contacts .arrival-photo-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:700px){
+ .page-contacts .header,.page-contacts .closing-section,.page-contacts .footer{background-image:linear-gradient(#10130fde,#10130fba),url('assets/portfolio/leather-mobile.webp')}
+ .page-contacts .booking-dialog,.page-contacts .menu-dialog{background-image:url('assets/portfolio/leather-mobile.webp')}
+ .page-contacts .contacts-intro{padding:20px 0 24px}
+ .page-contacts .haircut-breadcrumbs{font-size:12px;margin-bottom:23px}
+ .page-contacts .contacts-intro-layout{grid-template-columns:1fr;gap:15px}
+ .page-contacts h1{font-size:clamp(43px,10.6vw,57px)}
+ .page-contacts .contacts-intro-layout>p{font-size:15px;line-height:1.7;padding:0}
+ .page-contacts .contacts-intro-layout>p br{display:none}
+ .page-contacts .contact-hub{padding-top:0;padding-bottom:38px;gap:26px}
+ .page-contacts .contact-hub-details{padding-top:0}
+ .page-contacts .contact-hub h2{font-size:clamp(43px,11.9vw,57px);max-width:10ch;margin-top:14px}
+ .page-contacts .contact-hub address{margin-top:13px}
+ .page-contacts .contacts-phone,.page-contacts .contact-channels .contacts-phone{font-size:clamp(21px,6.5vw,28px);margin-top:17px;column-gap:.22em}
+ .page-contacts .contacts-hours{font-size:14px;margin-top:12px}
+ .page-contacts .contact-hub-actions{margin-top:17px;gap:5px 22px}
+ .page-contacts .button{font-size:24px;padding-inline:18px;min-height:60px}
+ .page-contacts .contact-hub-utilities{gap:0 22px;margin-top:10px}
+ .page-contacts .text-link{font-size:14px}
+ .page-contacts .contacts-map-panel{padding:24px 22px 18px}
+ .page-contacts .contacts-map-surface{min-height:285px}
+ .page-contacts .contacts-map-placeholder>.contacts-icon{width:32px;height:32px;margin-bottom:18px}
+ .page-contacts .contacts-map-placeholder h3{font-size:35px;margin-top:15px}
+ .page-contacts .contacts-map-placeholder>p{font-size:15px;margin-top:15px}
+ .page-contacts .contacts-map-note{font-size:13px}
+ .page-contacts h2{font-size:clamp(41px,10.6vw,55px)}
+ .page-contacts .section-label{font-size:13px;white-space:normal;margin-bottom:21px}
+ .page-contacts .contacts-lead,.page-contacts .arrival-help>div>p,.page-contacts .contacts-visit-layout>div>p{font-size:16px;line-height:1.75}
+ .page-contacts .arrival-help-actions{gap:15px 30px;margin-top:20px}
+ .page-contacts .contacts-channel-layout{gap:28px}
+ .page-contacts .contacts-intents{gap:7px}
+ .page-contacts .contacts-intents label>span{font-size:13px;padding:10px 7px;min-height:66px}
+ .page-contacts .contacts-message-preview{margin-top:22px}
+ .page-contacts .contacts-channel-row{padding-block:20px;gap:14px}
+ .page-contacts .contacts-channel-row h3{font-size:20px}
+ .page-contacts .contacts-channel-row p{font-size:13px}
+ .page-contacts .contacts-channel-row>.text-link{font-size:13px;max-width:120px}
+ .page-contacts .contacts-save{padding-block:27px;gap:23px}
+ .page-contacts .contacts-save h2{font-size:39px}
+ .page-contacts .contacts-save-actions{grid-template-columns:1fr;gap:4px}
+ .page-contacts .contacts-save-actions .text-link{font-size:15px;gap:12px}
+ .page-contacts .contacts-visit-layout .contacts-visit-note{font-size:14px}
+ .page-contacts .faq-list summary{font-size:25px}
+ .page-contacts .faq-list details>p{font-size:16px;line-height:1.75}
+ .page-contacts .contacts-closing{padding-block:42px}
+ .page-contacts .closing-inner{padding:25px 22px;max-width:calc(100% - 54px)}
+ .page-contacts .closing-inner h2{font-size:45px}
+ .page-contacts .closing-inner p{font-size:15px}
+ .page-contacts .contacts-photo-dialog{padding:15px;width:calc(100% - 20px);max-height:calc(100dvh - 20px)}
+ .page-contacts .contacts-photo-dialog h2{font-size:29px}
+ .page-contacts .contacts-photo-stage{height:55dvh}
+ .page-contacts .booking-dialog h2{font-size:38px}
+ .page-contacts .contacts-arrival-hints{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){
+ .page-contacts *,.page-contacts *:before,.page-contacts *:after,.page-contacts details::details-content{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+ .page-contacts .reveal-ready{opacity:1;transform:none}
+}
+/* The address stays together at the normal scale and can reflow for enlarged text. */
+.page-contacts .contacts-house{white-space:normal;overflow-wrap:anywhere}
+.page-contacts .faq-list summary{padding-right:35px}
+.page-contacts .faq-list summary>span{right:0;max-width:30px;text-align:center}
+.page-contacts .faq-list summary{display:block;position:relative;overflow-wrap:anywhere;padding-right:38px}
+.page-contacts .faq-list summary>span{position:absolute;right:0;top:18px}
+
+.page-contacts .contact-hub h2{max-width:12ch}
