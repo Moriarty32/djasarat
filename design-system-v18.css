@@ -1,0 +1,291 @@
+/* ==========================================================================
+   Design system layer · v18
+   --------------------------------------------------------------------------
+   Applies the homepage typographic system to every secondary page.
+   Markup and copy are untouched: this file only restates font families,
+   type sizes, rhythm and surface materials that the homepage established.
+
+   Reference values are the computed styles of the homepage at 1440px:
+     h1 64.8 / h2 73.4 / h3 42 / label 25 (serif, uppercase, rule)
+     eyebrow 20.7 / section intro 25 / body 21 / button 24.5 (h 70)
+   Loaded after the page stylesheets, so it is the last word in the cascade.
+   ========================================================================== */
+
+/* --- 1. Shared surface materials ---------------------------------------- */
+/* The homepage alternates leather (dark) and paper (light) surfaces.
+   Secondary pages are dark throughout; the flat dark blocks that stood
+   beside textured ones now share the same leather grain. */
+body.service-page .faq-section,
+body.service-page .gallery-section,
+body.service-page .master-preferences,
+body.service-page .arrival-guide,
+body.service-page .combo-whole,
+body.service-page .works-services {
+  background-color: var(--ink) !important;
+  background-image:
+    linear-gradient(rgba(16, 19, 15, .87), rgba(16, 19, 15, .73)),
+    url('assets/ref-leather.webp') !important;
+  background-size: auto, cover !important;
+  background-position: center, center !important;
+  border-block: 1px solid #6f6651;
+}
+
+/* --- 2. Display scale ---------------------------------------------------- */
+/* Homepage h1: clamp(48, 4.5vw, 76) → 64.8 at 1440. */
+body.service-page main h1 {
+  font-size: clamp(44px, 4.5vw, 76px) !important;
+  line-height: 1.02 !important;
+  letter-spacing: -.035em !important;
+}
+
+/* Homepage h2: clamp(40, 5.1vw, 76) → 73.4 at 1440. */
+body.service-page main h2 {
+  font-size: clamp(40px, 5.1vw, 76px) !important;
+  line-height: 1.02 !important;
+  letter-spacing: -.035em !important;
+}
+
+/* Contexts where the homepage deliberately uses a smaller display size. */
+body.service-page main .prices-table-heading h2 {
+  font: 400 12px/1.4 Manrope, sans-serif !important;
+  letter-spacing: .14em !important;
+  text-transform: uppercase;
+  color: var(--accent) !important;
+}
+body.service-page main aside.h2 h2,
+body.service-page main aside.haircut-beard h2,
+body.service-page main aside.combo-separate h2,
+body.service-page main .works-empty h2 {
+  font-size: clamp(28px, 2.4vw, 38px) !important;
+  line-height: 1.06 !important;
+  letter-spacing: -.03em !important;
+}
+body.service-page main .contact-hub-details h2 {
+  font-size: clamp(35px, 4vw, 54px) !important;
+  line-height: 1.03 !important;
+}
+body.service-page main .closing-section h2 {
+  font-size: clamp(36px, 4.5vw, 62px) !important;
+  line-height: 1.02 !important;
+}
+
+/* --- 3. Section labels --------------------------------------------------- */
+/* Homepage: serif, 25px, 600, uppercase, gold number, hairline rule to the
+   right edge. Secondary pages had shrunk these to 13–18px, some to Manrope. */
+body.service-page main .section-label,
+body.service-page main .contacts-kicker,
+body.service-page main .portfolio-kicker {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 0 16px !important;
+  font-family: var(--serif) !important;
+  font-size: 25px !important;
+  font-weight: 600 !important;
+  line-height: 1.5 !important;
+  letter-spacing: normal !important;
+  text-transform: uppercase !important;
+  color: var(--accent) !important;
+  max-width: none !important;
+  white-space: normal !important;
+  margin-bottom: 32px !important;
+}
+body.service-page main .section-label::after,
+body.service-page main .contacts-kicker::after,
+body.service-page main .portfolio-kicker::after {
+  content: '';
+  flex: 1 0 40px;
+  margin-left: 10px;
+  height: 1px;
+  background: currentColor !important;
+  opacity: .55 !important;
+}
+body.service-page main .section-label b {
+  font-weight: 500 !important;
+  color: var(--accent-hover) !important;
+}
+
+/* --- 4. Eyebrow and breadcrumbs ----------------------------------------- */
+/* Homepage eyebrow: Manrope, ~21px, body colour. */
+body.service-page main .eyebrow {
+  font-family: Manrope, 'Segoe UI', sans-serif !important;
+  font-size: 21px !important;
+  line-height: 1.5 !important;
+  letter-spacing: normal !important;
+  color: var(--text) !important;
+  margin-bottom: 26px !important;
+}
+
+/* No breadcrumbs exist on the homepage; they join the label family so the
+   small type above every h1 reads as one system. */
+body.service-page main .haircut-breadcrumbs,
+body.service-page main .prices-intro-breadcrumbs {
+  font-family: var(--serif) !important;
+  font-size: 15px !important;
+  font-weight: 500 !important;
+  line-height: 1.4 !important;
+  letter-spacing: .1em !important;
+  text-transform: uppercase;
+  color: var(--muted) !important;
+}
+body.service-page main .haircut-breadcrumbs a {
+  text-decoration: none;
+}
+body.service-page main .haircut-breadcrumbs a:hover {
+  color: var(--accent) !important;
+}
+
+/* --- 5. Intro copy ------------------------------------------------------- */
+/* Homepage: .section-intro > p is 25px/1.45, stepping to 21 and 18. */
+body.service-page main .section-intro > p {
+  font-size: 25px !important;
+  line-height: 1.45 !important;
+  max-width: none !important;
+}
+
+/* --- 6. Inline links ----------------------------------------------------- */
+body.service-page main .text-link {
+  font-size: 17px;
+  min-height: 44px;
+}
+
+/* --- 6b. Gallery filters ------------------------------------------------- */
+/* Homepage: a single row of serif tabs split by gold hairlines, one filled
+   tab for the active filter. Secondary pages rendered compact bordered boxes
+   in the sans face, so the shape and the type now follow the homepage. */
+body.service-page main .filters {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  justify-content: space-between !important;
+  gap: 0 !important;
+  margin-block: 35px 44px !important;
+}
+body.service-page main .filters button {
+  flex: 1;
+  border: 0 !important;
+  border-left: 1px solid #aa8b54 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: var(--text) !important;
+  font-family: var(--serif) !important;
+  font-size: 27px !important;
+  line-height: 1 !important;
+  padding: 8px 20px !important;
+  min-height: 54px !important;
+}
+body.service-page main .filters button:first-child {
+  border-left: 0 !important;
+}
+body.service-page main .filters button[aria-pressed='true'] {
+  background: var(--accent) !important;
+  border: 0 !important;
+  color: var(--ink) !important;
+}
+
+/* --- 7. Buttons ---------------------------------------------------------- */
+/* Homepage geometry: 70px tall, square, 12/34 padding, 24px gap, serif label. */
+body.service-page main .button {
+  min-height: 64px;
+  padding: 12px 30px;
+  gap: 20px;
+  font-size: clamp(22px, 1.7vw, 28px);
+  letter-spacing: -.03em;
+}
+body.service-page main .button .arrow-icon {
+  flex: none;
+}
+
+/* --- 8. Responsive steps (mirroring the homepage breakpoints) ------------ */
+@media (min-width: 1201px) {
+  body.service-page main .section-label,
+  body.service-page main .contacts-kicker,
+  body.service-page main .portfolio-kicker {
+    white-space: nowrap !important;
+  }
+}
+
+@media (max-width: 1100px) and (min-width: 701px) {
+  body.service-page main h1 {
+    font-size: clamp(36px, 5vw, 52px) !important;
+  }
+  body.service-page main h2 {
+    font-size: clamp(38px, 5.4vw, 60px) !important;
+  }
+}
+
+@media (max-width: 1024px) {
+  body.service-page main h2 {
+    font-size: 62px !important;
+  }
+  body.service-page main .section-intro > p {
+    font-size: 21px !important;
+  }
+  body.service-page main .section-label,
+  body.service-page main .contacts-kicker,
+  body.service-page main .portfolio-kicker {
+    font-size: 22px !important;
+    margin-bottom: 26px !important;
+  }
+  body.service-page main .eyebrow {
+    font-size: 19px !important;
+  }
+  body.service-page main .text-link {
+    font-size: 16px;
+  }
+  body.service-page main .filters button {
+    font-size: 22px !important;
+  }
+}
+
+@media (max-width: 700px) {
+  body.service-page main h1 {
+    font-size: clamp(32px, 9.1vw, 57px) !important;
+    line-height: 1.04 !important;
+  }
+  body.service-page main h2 {
+    font-size: clamp(40px, 8.5vw, 60px) !important;
+  }
+  body.service-page main aside.haircut-beard h2,
+  body.service-page main aside.combo-separate h2,
+  body.service-page main .works-empty h2 {
+    font-size: 30px !important;
+  }
+  body.service-page main .closing-section h2 {
+    font-size: clamp(32px, 8vw, 48px) !important;
+  }
+  body.service-page main .section-intro > p {
+    font-size: 18px !important;
+  }
+  body.service-page main .section-label,
+  body.service-page main .contacts-kicker,
+  body.service-page main .portfolio-kicker {
+    font-size: 18px !important;
+    line-height: 1.3 !important;
+    white-space: normal !important;
+    margin-bottom: 22px !important;
+  }
+  body.service-page main .eyebrow {
+    font-size: 17px !important;
+    margin-bottom: 18px !important;
+  }
+  body.service-page main .haircut-breadcrumbs {
+    font-size: 13px !important;
+  }
+  body.service-page main .button {
+    min-height: 62px;
+    padding-inline: 18px;
+    gap: 14px;
+    font-size: 25px;
+  }
+  body.service-page main .filters {
+    flex-wrap: wrap !important;
+    gap: 0 !important;
+    margin-block: 26px 32px !important;
+  }
+  body.service-page main .filters button {
+    flex: 0 1 auto;
+    font-size: 18px !important;
+    min-height: 46px !important;
+    padding: 8px 14px !important;
+  }
+}
