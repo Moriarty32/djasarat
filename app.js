@@ -33,6 +33,7 @@ if(data){
    $('#booking-context').textContent='Помощь с входом';$('#booking-message').textContent=currentMessage;
    $('#booking-whatsapp').href=contactUrl('whatsapp',data.phone,currentMessage);$('#booking-telegram').href=contactUrl('telegram',data.phone,currentMessage);
   }
+  if(trigger.dataset.intent==='works'){currentMessage='Здравствуйте, Джасарат! Покажите, пожалуйста, примеры ваших реальных работ по стрижкам и оформлению бороды.';$('#booking-context').textContent='Примеры реальных работ';$('#booking-message').textContent=currentMessage;$('#booking-whatsapp').href=contactUrl('whatsapp',data.phone,currentMessage);$('#booking-telegram').href=contactUrl('telegram',data.phone,currentMessage);}
   if(currentService)track('service_select',{service_id:currentService,placement:trigger.dataset.placement});
   if(currentStyle)track('style_select',{style_id:currentStyle,placement:trigger.dataset.placement});
   track('booking_open',{service_id:currentService,style_id:currentStyle,placement:trigger.dataset.placement});
@@ -70,3 +71,33 @@ if(data){
 }
 
 if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>{for(const entry of entries)if(entry.isIntersecting){entry.target.classList.add('reveal-ready');observer.unobserve(entry.target)}},{threshold:.08});document.querySelectorAll('.section-intro,.service,.gallery-head,.style-card,.master-copy,.contact-details,.map-panel,.faq-list,.closing-inner').forEach(el=>observer.observe(el));}
+
+// Native disclosure navigation, with click, keyboard and touch parity.
+{
+ const disclosures=[...document.querySelectorAll('.nav-disclosure')];
+ const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const closeDisclosure=(el,restore=false)=>{
+  if(!el.open)return;
+  el._motion?.cancel();
+  const panel=el.querySelector('.nav-dropdown');
+  const finish=()=>{el.open=false;el.querySelector('summary').setAttribute('aria-expanded','false');if(restore)el.querySelector('summary').focus()};
+  if(reduced()){finish();return}
+  el._motion=panel.animate([{opacity:1,transform:'translateY(0)'},{opacity:0,transform:'translateY(-6px)'}],{duration:150,easing:'ease-in',fill:'none'});
+  el._motion.onfinish=finish;
+ };
+ for(const el of disclosures){
+  const summary=el.querySelector('summary');summary.setAttribute('aria-expanded','false');
+  summary.addEventListener('click',e=>{
+   e.preventDefault();
+   if(el.open){closeDisclosure(el);return}
+   disclosures.forEach(other=>{if(other!==el)closeDisclosure(other)});
+   el._motion?.cancel();el.open=true;summary.setAttribute('aria-expanded','true');
+   if(!reduced())el._motion=el.querySelector('.nav-dropdown').animate([{opacity:0,transform:'translateY(-8px)'},{opacity:1,transform:'translateY(0)'}],{duration:230,easing:'cubic-bezier(.22,1,.36,1)'});
+  });
+  el.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{el._motion?.cancel();el.open=false;summary.setAttribute('aria-expanded','false')}));
+  el.addEventListener('keydown',e=>{if(e.key==='Escape'&&el.open){e.preventDefault();e.stopPropagation();closeDisclosure(el,true)}if(e.key==='ArrowDown'&&e.target===summary){e.preventDefault();if(!el.open)summary.click();el.querySelector('a').focus()}});
+  el.addEventListener('focusout',()=>setTimeout(()=>{if(!el.contains(document.activeElement))closeDisclosure(el)},0));
+ }
+ document.addEventListener('pointerdown',e=>disclosures.forEach(el=>{if(!el.contains(e.target))closeDisclosure(el)}));
+ document.querySelector('#menu-dialog')?.addEventListener('close',()=>disclosures.forEach(el=>{el._motion?.cancel();el.open=false;el.querySelector('summary').setAttribute('aria-expanded','false')}));
+}
