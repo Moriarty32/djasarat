@@ -1,3 +1,4 @@
+import {setArrowLabel} from './icons.mjs';
 import {contactUrl,bookingMessage} from './links.mjs';
 const data=await fetch('./content.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('Content unavailable');return r.json()}).catch(()=>null);
 if(data){
@@ -57,7 +58,7 @@ if(data){
  function updateSticky(){sticky.hidden=heroVisible||!!$('dialog[open]');}
  if('IntersectionObserver'in window)new IntersectionObserver(entries=>{heroVisible=entries[0].isIntersecting;updateSticky()},{threshold:0}).observe(heroCTA);
  const filtered=()=>data.styles.map((s,i)=>({...s,index:i})).filter(s=>filter==='all'||s.category===filter);
- function renderGallery(){const list=filtered(),shown=new Set((expanded?list:list.slice(0,6)).map(s=>s.id));$$('.style-card').forEach(card=>card.hidden=!shown.has(card.dataset.styleId));$('.gallery-more').hidden=list.length<=6;$('.gallery-more').textContent=expanded?'Свернуть ↟':'Показать ещё ↗';$('.gallery-status').textContent=expanded?`Показаны все ${list.length} образов`:`Показаны ${Math.min(6,list.length)} из ${list.length} образов`;}
+ function renderGallery(){const list=filtered(),shown=new Set((expanded?list:list.slice(0,6)).map(s=>s.id));$$('.style-card').forEach(card=>card.hidden=!shown.has(card.dataset.styleId));$('.gallery-more').hidden=list.length<=6;setArrowLabel($('.gallery-more'),expanded?'Свернуть':'Показать ещё',expanded?'up':'diagonal');$('.gallery-status').textContent=expanded?`Показаны все ${list.length} образов`:`Показаны ${Math.min(6,list.length)} из ${list.length} образов`;}
  $('.filters').hidden=false;
  $$('.filters button').forEach(button=>button.addEventListener('click',()=>{filter=button.dataset.filter;expanded=true;$$('.filters button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));renderGallery()}));
  $('.gallery-more').addEventListener('click',()=>{expanded=!expanded;renderGallery();const cards=$$('.style-card:not([hidden])');if(expanded)cards[6]?.querySelector('button')?.focus();else document.querySelector('#styles').scrollIntoView({behavior:'smooth',block:'start'})});renderGallery();

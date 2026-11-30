@@ -106,3 +106,6 @@ body{background:var(--ink);font-size:21px}h1,h2,h3,.brand strong,.button,.contac
 .service-list>.service>h3{min-height:1.05em}
 .footer-grid a[href^="tel:"],.footer-phone-number{white-space:nowrap;display:inline-block;font-variant-numeric:tabular-nums}.footer-messengers .footer-phone-number{font-size:inherit;overflow-wrap:normal}
 @media(max-width:700px){.footer-messengers>p{line-height:1.55}.footer-messengers .footer-phone-number{display:block}.footer-grid a[href^="tel:"]{font-size:clamp(13px,3.6vw,17px)}}
+/* Real vector arrows: never platform emoji glyphs (including iOS). */
+.arrow-icon{display:inline-block;width:1em;height:1em;min-width:1em;flex:none;vertical-align:-.14em;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.button .arrow-icon{width:22px;height:22px;min-width:22px}.image-zoom .arrow-icon{width:19px;height:19px;min-width:19px}.lightbox-controls .arrow-icon{width:21px;height:21px;min-width:21px}.gallery-more .arrow-icon{width:16px;height:16px;min-width:16px}.footer-bottom .arrow-icon{width:16px;height:16px;min-width:16px}
