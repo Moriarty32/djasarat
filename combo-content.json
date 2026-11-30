@@ -1,0 +1,141 @@
+{
+  "phone": "+79529608805",
+  "display": "+7 (952) 960-88-05",
+  "address": "Брянск, Верхний переулок, 2",
+  "mapUrl": "https://yandex.ru/maps/?text=%D0%91%D1%80%D1%8F%D0%BD%D1%81%D0%BA%2C%20%D0%92%D0%B5%D1%80%D1%85%D0%BD%D0%B8%D0%B9%20%D0%BF%D0%B5%D1%80%D0%B5%D1%83%D0%BB%D0%BE%D0%BA%2C%202",
+  "services": [
+    {
+      "id": "mens-haircut",
+      "name": "Мужская стрижка"
+    },
+    {
+      "id": "beard",
+      "name": "Оформление бороды"
+    },
+    {
+      "id": "haircut-beard",
+      "name": "Стрижка + борода"
+    }
+  ],
+  "styles": [
+    {
+      "id": "c01",
+      "name": "Коротко и спокойно",
+      "caption": "Короткая стрижка · компактная борода",
+      "alt": "Короткая мужская стрижка с компактной бородой, визуальный пример",
+      "description": "Поддержать короткую форму.",
+      "origin": "generated",
+      "category": "combo",
+      "file": "assets/combo/c01-large.webp",
+      "fallbackFile": "assets/combo/c01.jpg",
+      "anchor": "look-c01"
+    },
+    {
+      "id": "c02",
+      "name": "Сдержанная классика",
+      "caption": "Мягкий пробор · аккуратная борода",
+      "alt": "Классическая мужская стрижка и аккуратная борода в одном образе",
+      "description": "Собранный повседневный образ.",
+      "origin": "generated",
+      "category": "combo",
+      "file": "assets/combo/c02-large.webp",
+      "fallbackFile": "assets/combo/c02.jpg",
+      "anchor": "look-c02"
+    },
+    {
+      "id": "c03",
+      "name": "Форма с характером",
+      "caption": "Текстурный кроп · чёткий контур",
+      "alt": "Текстурный кроп в сочетании с короткой бородой и выраженным контуром",
+      "description": "Обсудить выразительную форму.",
+      "origin": "generated",
+      "category": "combo",
+      "file": "assets/combo/c03-large.webp",
+      "fallbackFile": "assets/combo/c03.jpg",
+      "anchor": "look-c03"
+    },
+    {
+      "id": "c04",
+      "name": "Мягкий переход",
+      "caption": "Короткие виски · плавное сочетание",
+      "alt": "Короткая стрижка с плавным переходом к бороде у виска",
+      "description": "Связать стрижку и бороду.",
+      "origin": "generated",
+      "category": "combo",
+      "file": "assets/combo/c04-large.webp",
+      "fallbackFile": "assets/combo/c04.jpg",
+      "anchor": "look-c04"
+    },
+    {
+      "id": "c05",
+      "name": "Свободная длина",
+      "caption": "Средняя длина · естественная борода",
+      "alt": "Стрижка средней длины и борода с естественным объёмом",
+      "description": "Сохранить длину, обновить детали.",
+      "origin": "generated",
+      "category": "combo",
+      "file": "assets/combo/c05-large.webp",
+      "fallbackFile": "assets/combo/c05.jpg",
+      "anchor": "look-c05"
+    },
+    {
+      "id": "c06",
+      "name": "Живая текстура",
+      "caption": "Кудри · компактная борода",
+      "alt": "Кудрявая мужская стрижка в сочетании с компактной бородой",
+      "description": "Учесть естественную текстуру.",
+      "origin": "generated",
+      "category": "combo",
+      "file": "assets/combo/c06-large.webp",
+      "fallbackFile": "assets/combo/c06.jpg",
+      "anchor": "look-c06"
+    },
+    {
+      "id": "c07",
+      "name": "Естественная седина",
+      "caption": "Классическая форма · борода с сединой",
+      "alt": "Классическая стрижка и борода с естественной сединой",
+      "description": "Не скрывать естественный цвет.",
+      "origin": "generated",
+      "category": "combo",
+      "file": "assets/combo/c07-large.webp",
+      "fallbackFile": "assets/combo/c07.jpg",
+      "anchor": "look-c07"
+    },
+    {
+      "id": "c08",
+      "name": "Выразительный объём",
+      "caption": "Более длинный верх · полная борода",
+      "alt": "Объёмная мужская стрижка и полная борода, визуальный ориентир",
+      "description": "Упорядочить объём без лишнего укорачивания.",
+      "origin": "generated",
+      "category": "combo",
+      "file": "assets/combo/c08-large.webp",
+      "fallbackFile": "assets/combo/c08.jpg",
+      "anchor": "look-c08"
+    }
+  ],
+  "page": "combo",
+  "pageUrl": "https://moriarty32.github.io/djasarat/uslugi/strizhka-i-boroda/",
+  "defaultService": "haircut-beard",
+  "galleryLimit": 8,
+  "showFilters": false,
+  "galleryId": "looks",
+  "locationId": "location",
+  "offerStatus": "consultation",
+  "intentLabels": {
+    "maintain": "Поддержать привычную форму",
+    "preserve-length": "Сохранить длину",
+    "new-look": "Попробовать другое сочетание",
+    "time-priority": "Ограничено время",
+    "whole-look": "Цельный образ"
+  },
+  "messages": {
+    "default": "Здравствуйте, Джасарат! Хочу обсудить стрижку и оформление бороды за один визит. Подскажите, пожалуйста, возможно ли это, какова общая стоимость и сколько времени нужно выделить.",
+    "maintain": "Здравствуйте, Джасарат! Хочу поддержать привычную форму стрижки и бороды. Подскажите, пожалуйста, возможность совместного визита, общую стоимость и время.",
+    "preserve-length": "Здравствуйте, Джасарат! Хочу обновить стрижку и бороду, по возможности сохранив длину. Подскажите, пожалуйста, что лучше обсудить заранее, общую стоимость и время визита.",
+    "new-look": "Здравствуйте, Джасарат! Хочу обсудить новое сочетание стрижки и бороды. Подскажите, что возможно с моей текущей длиной, общую стоимость и время.",
+    "time-priority": "Здравствуйте, Джасарат! Хочу обсудить стрижку и бороду, но у меня ограничено время. Подскажите, сколько обычно занимает совместный визит и какой объём работы можно согласовать.",
+    "whole-look": "Здравствуйте, Джасарат! Хочу обсудить стрижку и бороду как цельный образ. Подскажите, что важно учесть заранее, общую стоимость и время."
+  }
+}
