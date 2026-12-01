@@ -1,3 +1,4 @@
+import {workMessage} from './portfolio-model.mjs';
 import {initPortfolio} from './portfolio.mjs';
 import {priceBookingMessage} from './pricing.mjs';
 import {setArrowLabel} from './icons.mjs';
@@ -53,7 +54,7 @@ if(data){
    $('#booking-context').hidden=!style&&!intentName;$('#booking-clear').hidden=!style&&!intentName;
   }
   if(service?.priceKnown&&!style&&!currentIntent)currentMessage=priceBookingMessage(service);
-  if(isWorks){$('#booking-context').hidden=!service;$('#booking-clear').hidden=!service;}
+  if(isWorks){$('#booking-context').hidden=!service&&!style;$('#booking-clear').hidden=!service&&!style;if(data.editorialGallery&&style)currentMessage=workMessage({contentKind:style.contentKind,title:style.name,url:new URL('#'+style.anchor,data.pageUrl).href})+(service?' Услуга: '+service.name+'.':'');}
   if(isPrices){
    currentMessage=priceBookingMessage(service);
    $('#booking-service').value=service?.id||'';
@@ -108,15 +109,15 @@ if(data){
   $$('[data-service-link]').forEach(a=>a.addEventListener('click',()=>track('service_details_click',{service_id:a.dataset.serviceLink})));
   if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){track('prices_view',{page_id:'prices'});observer.disconnect()}},{threshold:.1});observer.observe($('#price-list'));}
  }
+ if(isBeard||isCombo||data.editorialGallery)$$('.image-open picture img').forEach(img=>{const fallback=()=>img.closest('picture').querySelectorAll('source').forEach(s=>s.remove());img.addEventListener('error',fallback,{once:true});if(img.complete&&!img.naturalWidth)fallback()});
  if(isBeard||isCombo){
-  $$('.image-open picture img').forEach(img=>img.addEventListener('error',()=>img.closest('picture').querySelectorAll('source').forEach(s=>s.remove()),{once:true}));
   const resetIntents=()=>{$$('[data-beard-intent]').forEach(button=>{button.setAttribute('aria-pressed',String(button.dataset.beardIntent===selectedBeardIntent));button.querySelector('.intent-check').textContent=button.dataset.beardIntent===selectedBeardIntent?'✓':'+'})};
   $$('[data-beard-intent]').forEach(button=>{button.hidden=false;button.addEventListener('click',()=>{selectedBeardIntent=selectedBeardIntent===button.dataset.beardIntent?'':button.dataset.beardIntent;resetIntents();if(selectedBeardIntent)track('intent_select',{service_id:'beard',intent:selectedBeardIntent,placement:'price'})})});
   $('#booking-clear').addEventListener('click',()=>{currentStyle='';currentIntent='';selectedBeardIntent='';resetIntents();updateBooking();$('#booking-whatsapp').focus()});
   $$('[data-detail]').forEach(button=>button.addEventListener('click',()=>{$$('[data-detail]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));$$('[data-marker]').forEach(marker=>marker.classList.toggle('is-active',marker.dataset.marker===button.dataset.detail))}));
  }
  if(isCombo&&'IntersectionObserver'in window){const offerObserver=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){track('combo_offer_view',{offer_status:data.offerStatus});offerObserver.disconnect()}},{threshold:.2});offerObserver.observe($('#offer'));}
- if(isWorks)initPortfolio(data,{dialogOpen,close,copyText,toast,track});
+ if(isWorks&&!data.editorialGallery)initPortfolio(data,{dialogOpen,close,copyText,toast,track});
  $$('.booking-trigger').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();openBooking(a)}));
  $('.menu-toggle').hidden=false;
  $('.menu-toggle').addEventListener('click',e=>{e.currentTarget.setAttribute('aria-expanded','true');dialogOpen(menu,e.currentTarget)});
@@ -128,7 +129,7 @@ if(data){
  if(heroCTA){const refreshSticky=()=>{heroVisible=heroCTA.getBoundingClientRect().bottom>0;updateSticky()};refreshSticky();window.addEventListener('scroll',refreshSticky,{passive:true});window.addEventListener('resize',refreshSticky);}
  if(lightbox&&$('.gallery-grid')){
  const filtered=()=>data.styles.map((s,i)=>({...s,index:i})).filter(s=>filter==='all'||s.category===filter);
- function renderGallery(){const list=filtered(),shown=new Set((expanded?list:list.slice(0,galleryLimit)).map(s=>s.id));$$('.style-card').forEach(card=>card.hidden=!shown.has(card.dataset.styleId));$('.gallery-more').hidden=list.length<=galleryLimit;setArrowLabel($('.gallery-more'),expanded?'Свернуть':`Показать ещё ${Math.max(0,list.length-galleryLimit)}`,expanded?'up':'diagonal');$('.gallery-status').textContent=expanded?`Показаны все ${list.length} образов`:`Показаны ${Math.min(galleryLimit,list.length)} из ${list.length} образов`;}
+ function renderGallery(){const list=filtered(),shown=new Set((expanded?list:list.slice(0,galleryLimit)).map(s=>s.id));$$('.style-card').forEach(card=>card.hidden=!shown.has(card.dataset.styleId));$('.gallery-more').hidden=list.length<=galleryLimit;setArrowLabel($('.gallery-more'),expanded?'Свернуть':`Показать ещё ${Math.max(0,list.length-galleryLimit)}`,expanded?'up':'diagonal');$('.gallery-status').textContent=expanded?`Показаны все ${list.length} ${data.editorialGallery?({one:'пример',few:'примера',many:'примеров',other:'примера'})[new Intl.PluralRules('ru').select(list.length)]:'образов'}`:`Показаны ${Math.min(galleryLimit,list.length)} из ${list.length} ${data.editorialGallery?({one:'пример',few:'примера',many:'примеров',other:'примера'})[new Intl.PluralRules('ru').select(list.length)]:'образов'}`;}
  if($('.filters')&&data.showFilters!==false)$('.filters').hidden=false;
  $$('.filters button').forEach(button=>button.addEventListener('click',()=>{filter=button.dataset.filter;expanded=true;$$('.filters button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));renderGallery()}));
  $('.gallery-more').addEventListener('click',()=>{expanded=!expanded;renderGallery();const cards=$$('.style-card:not([hidden])');if(expanded)cards[galleryLimit]?.querySelector('button')?.focus();else document.getElementById(data.galleryId||'styles').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})});renderGallery();
