@@ -125,7 +125,7 @@ if(data){
  const heroCTA=$(data.stickyTrigger||'[data-placement="hero"]');let heroVisible=true;
  const sticky=$('.sticky-bar');
  function updateSticky(){sticky.hidden=heroVisible||!!$('dialog[open]');}
- if(heroCTA&&'IntersectionObserver'in window)new IntersectionObserver(entries=>{heroVisible=entries[0].isIntersecting;updateSticky()},{threshold:0}).observe(heroCTA);
+ if(heroCTA){const refreshSticky=()=>{heroVisible=heroCTA.getBoundingClientRect().bottom>0;updateSticky()};refreshSticky();window.addEventListener('scroll',refreshSticky,{passive:true});window.addEventListener('resize',refreshSticky);}
  if(lightbox&&$('.gallery-grid')){
  const filtered=()=>data.styles.map((s,i)=>({...s,index:i})).filter(s=>filter==='all'||s.category===filter);
  function renderGallery(){const list=filtered(),shown=new Set((expanded?list:list.slice(0,galleryLimit)).map(s=>s.id));$$('.style-card').forEach(card=>card.hidden=!shown.has(card.dataset.styleId));$('.gallery-more').hidden=list.length<=galleryLimit;setArrowLabel($('.gallery-more'),expanded?'Свернуть':`Показать ещё ${Math.max(0,list.length-galleryLimit)}`,expanded?'up':'diagonal');$('.gallery-status').textContent=expanded?`Показаны все ${list.length} образов`:`Показаны ${Math.min(galleryLimit,list.length)} из ${list.length} образов`;}
