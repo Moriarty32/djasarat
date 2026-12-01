@@ -126,5 +126,11 @@
     "title": "Джасарат — контакты",
     "text": "Джасарат\nБрянск, Верхний переулок, 2\n+7 (952) 960-88-05",
     "url": "https://moriarty32.github.io/djasarat/kontakty/"
+  },
+  "contactsReference": true,
+  "contactMedia": {
+    "kind": "generated_illustrative",
+    "hero": "assets/contacts-v28/hero.jpg",
+    "portrait": "assets/contacts-v28/portrait.jpg"
   }
 }
