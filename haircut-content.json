@@ -28,70 +28,70 @@
       "id": "clipper",
       "name": "Коротко машинкой",
       "caption": "Лаконичная длина, открытая форма",
-      "description": "Обсудим желаемую длину и контур",
+      "description": "Обсудите желаемую длину и контур",
       "category": "short",
       "origin": "generated",
-      "file": "assets/haircut-example-clipper-1080.webp",
+      "file": "assets/haircut-v22/clipper-1448.webp",
       "anchor": "example-clipper"
     },
     {
       "id": "halfbox",
       "name": "Полубокс",
       "caption": "Короче по бокам, объём сверху",
-      "description": "Высоту перехода и длину сверху выберем отдельно",
+      "description": "Высоту перехода и длину сверху нужно выбрать отдельно",
       "category": "short",
       "origin": "generated",
-      "file": "assets/haircut-example-halfbox-1080.webp",
+      "file": "assets/haircut-v22/halfbox-1448.webp",
       "anchor": "example-halfbox"
     },
     {
       "id": "classic",
       "name": "Классика с пробором",
       "caption": "Сдержанная форма для привычного ритма",
-      "description": "Расскажите, как обычно укладываете волосы",
+      "description": "Уточните, как обычно укладываете волосы",
       "category": "classic",
       "origin": "generated",
-      "file": "assets/haircut-example-classic-1080.webp",
+      "file": "assets/haircut-v22/classic-1448.webp",
       "anchor": "example-classic"
     },
     {
       "id": "crop",
       "name": "Текстурный кроп",
       "caption": "Короткая форма с акцентом на текстуру",
-      "description": "Длину чёлки и выраженность текстуры обсудим",
+      "description": "Длина чёлки и выраженность текстуры обсуждаются",
       "category": "short",
       "origin": "generated",
-      "file": "assets/haircut-example-crop-1080.webp",
+      "file": "assets/haircut-v22/crop-1448.webp",
       "anchor": "example-crop"
     },
     {
       "id": "fade",
       "name": "Плавный переход",
       "caption": "Деталь, которая собирает стрижку",
-      "description": "Плавный переход — способ оформления боков. Возможность выбранной формы обсудим",
+      "description": "Плавный переход — способ оформления боков. Возможность выбранной формы обсудите с мастером",
       "category": "short",
       "origin": "generated",
-      "file": "assets/haircut-example-fade-1080.webp",
+      "file": "assets/haircut-v22/fade-1448.webp",
       "anchor": "example-fade"
     },
     {
       "id": "medium",
       "name": "Средняя длина",
       "caption": "Сохранить длину, придать форму",
-      "description": "Перед визитом обсудим исходную длину",
+      "description": "Перед визитом стоит обсудить исходную длину",
       "category": "medium",
       "origin": "generated",
-      "file": "assets/haircut-example-medium-1080.webp",
+      "file": "assets/haircut-v22/medium-1448.webp",
       "anchor": "example-medium"
     },
     {
       "id": "curls",
       "name": "Естественные кудри",
-      "caption": "Выразительная текстура без одинаковых решений",
-      "description": "Возможность такого варианта и уход уточните у меня",
+      "caption": "Выразительная естественная текстура",
+      "description": "Возможность такого варианта и уход уточните с мастером",
       "category": "curls",
       "origin": "generated",
-      "file": "assets/haircut-example-curls-1080.webp",
+      "file": "assets/haircut-v22/curls-1448.webp",
       "anchor": "example-curls"
     },
     {
@@ -101,7 +101,7 @@
       "description": "Пример не подразумевает окрашивание или камуфляж седины",
       "category": "classic",
       "origin": "generated",
-      "file": "assets/haircut-example-silver-1080.webp",
+      "file": "assets/haircut-v22/silver-1448.webp",
       "anchor": "example-silver"
     }
   ],
@@ -109,6 +109,7 @@
   "pageUrl": "https://moriarty32.github.io/djasarat/uslugi/muzhskaya-strizhka/",
   "defaultService": "mens-haircut",
   "galleryLimit": 4,
+  "galleryInitiallyExpanded": true,
   "messages": {
     "default": "Здравствуйте, Джасарат! Хочу записаться на мужскую стрижку. Подскажите стоимость, сколько времени выделить и когда можно прийти?",
     "advice": "Здравствуйте, Джасарат! Хочу записаться на стрижку, но пока не выбрал форму. Подскажите, что лучше обсудить заранее?",
