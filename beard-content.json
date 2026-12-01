@@ -29,11 +29,11 @@
       "name": "Короткая щетина",
       "caption": "Сдержанный силуэт",
       "alt": "Визуальный пример короткой щетины с аккуратным контуром",
-      "description": "Сообщите мне текущую длину — обсудим, какое оформление имеет смысл в вашем случае.",
+      "description": "Сообщите мастеру текущую длину и обсудите, какое оформление имеет смысл в вашем случае.",
       "origin": "generated",
       "category": "beard",
-      "file": "assets/beard/b01-large.webp",
-      "fallbackFile": "assets/beard/b01.jpg",
+      "file": "assets/beard-v23/b01-1448.webp",
+      "fallbackFile": "assets/beard-v23/b01.jpg",
       "anchor": "beard-b01"
     },
     {
@@ -44,8 +44,8 @@
       "description": "Естественная линия и умеренная длина — ориентир для разговора о привычной форме.",
       "origin": "generated",
       "category": "beard",
-      "file": "assets/beard/b02-large.webp",
-      "fallbackFile": "assets/beard/b02.jpg",
+      "file": "assets/beard-v23/b02-1448.webp",
+      "fallbackFile": "assets/beard-v23/b02.jpg",
       "anchor": "beard-b02"
     },
     {
@@ -53,11 +53,11 @@
       "name": "Чёткая геометрия",
       "caption": "Выразительный контур",
       "alt": "Визуальный пример бороды с выраженной геометрией и чётким контуром",
-      "description": "Обсудим, какие линии подчеркнуть и насколько выраженный контур вам близок.",
+      "description": "Обсудите, какие линии подчеркнуть и насколько выраженный контур вам близок.",
       "origin": "generated",
       "category": "beard",
-      "file": "assets/beard/b03-large.webp",
-      "fallbackFile": "assets/beard/b03.jpg",
+      "file": "assets/beard-v23/b03-1448.webp",
+      "fallbackFile": "assets/beard-v23/b03.jpg",
       "anchor": "beard-b03"
     },
     {
@@ -68,8 +68,8 @@
       "description": "Плавный нижний силуэт. Расскажите, какую длину и объём важно сохранить.",
       "origin": "generated",
       "category": "beard",
-      "file": "assets/beard/b04-large.webp",
-      "fallbackFile": "assets/beard/b04.jpg",
+      "file": "assets/beard-v23/b04-1448.webp",
+      "fallbackFile": "assets/beard-v23/b04.jpg",
       "anchor": "beard-b04"
     },
     {
@@ -77,11 +77,11 @@
       "name": "Плавный переход",
       "caption": "Акцент на висках",
       "alt": "Визуальный пример бороды с плавным переходом в области виска",
-      "description": "Пример перехода в области бакенбардов. Возможность похожего оформления уточните у меня.",
+      "description": "Пример перехода в области бакенбардов. Возможность похожего оформления уточните у Джасарата.",
       "origin": "generated",
       "category": "beard",
-      "file": "assets/beard/b05-large.webp",
-      "fallbackFile": "assets/beard/b05.jpg",
+      "file": "assets/beard-v23/b05-1448.webp",
+      "fallbackFile": "assets/beard-v23/b05.jpg",
       "anchor": "beard-b05"
     },
     {
@@ -89,11 +89,11 @@
       "name": "Полная борода",
       "caption": "Длина и объём",
       "alt": "Визуальный пример полной бороды с сохранённой длиной и объёмом",
-      "description": "Полная борода как ориентир. Заранее обсудим участки, которые не хотите укорачивать.",
+      "description": "Полная борода как ориентир. Заранее обсудите участки, которые не хотите укорачивать.",
       "origin": "generated",
       "category": "beard",
-      "file": "assets/beard/b06-large.webp",
-      "fallbackFile": "assets/beard/b06.jpg",
+      "file": "assets/beard-v23/b06-1448.webp",
+      "fallbackFile": "assets/beard-v23/b06.jpg",
       "anchor": "beard-b06"
     },
     {
@@ -101,11 +101,11 @@
       "name": "Выраженная текстура",
       "caption": "Естественный характер",
       "alt": "Визуальный пример бороды с естественной вьющейся текстурой",
-      "description": "Естественная текстура и направление волос у каждого свои. Обсудим подходящую форму.",
+      "description": "Естественная текстура и направление волос у каждого свои. Обсудите подходящую форму.",
       "origin": "generated",
       "category": "beard",
-      "file": "assets/beard/b07-large.webp",
-      "fallbackFile": "assets/beard/b07.jpg",
+      "file": "assets/beard-v23/b07-1448.webp",
+      "fallbackFile": "assets/beard-v23/b07.jpg",
       "anchor": "beard-b07"
     },
     {
@@ -116,8 +116,8 @@
       "description": "Естественная седина — часть образа. Этот пример не подразумевает окрашивание или камуфляж.",
       "origin": "generated",
       "category": "beard",
-      "file": "assets/beard/b08-large.webp",
-      "fallbackFile": "assets/beard/b08.jpg",
+      "file": "assets/beard-v23/b08-1448.webp",
+      "fallbackFile": "assets/beard-v23/b08.jpg",
       "anchor": "beard-b08"
     }
   ],

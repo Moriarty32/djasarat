@@ -48,7 +48,8 @@ if(data){
   $('#booking-context').hidden=!style;const choice=booking.querySelector(`input[name=service][value="${currentService||'mens-haircut'}"]`);if(choice)choice.checked=true;
   if(isBeard||isCombo){
    const intentName=data.intentLabels[currentIntent]||({advice:'Обсудить форму',combo:'Стрижка и борода',entrance:'Помощь со входом'})[currentIntent];
-   $('#booking-context').textContent=style?`Выбранный пример: ${style.name}`:intentName||'';
+   if(isBeard&&style&&data.intentLabels[currentIntent])currentMessage+=' Пожелание: '+data.intentLabels[currentIntent].toLowerCase()+'.';
+   $('#booking-context').textContent=style?`Выбранный пример: ${style.name}${isBeard&&data.intentLabels[currentIntent]?' · '+data.intentLabels[currentIntent]:''}`:intentName||'';
    $('#booking-context').hidden=!style&&!intentName;$('#booking-clear').hidden=!style&&!intentName;
   }
   if(service?.priceKnown&&!style&&!currentIntent)currentMessage=priceBookingMessage(service);
@@ -71,7 +72,7 @@ if(data){
  function openBooking(trigger){
   if(isHaircut)booking.querySelector('.haircut-demo').open=false;
   if(menu.open)close(menu,true);
-  currentIntent=trigger.dataset.intent||(isBeard&&trigger.dataset.placement==='price'?selectedBeardIntent:'');currentService=trigger.dataset.service||data.defaultService||'';currentStyle=data.styles.some(s=>s.id===trigger.dataset.style)?trigger.dataset.style:'';if(isCombo&&!Object.hasOwn(data.intentLabels,currentIntent)&&currentIntent!=='entrance')currentIntent='';if($('#booking-form')){$('#booking-form').reset();$('#booking-form-status').textContent='';$('#booking-phone').setCustomValidity('');$('#booking-wish').hidden=true;$('#booking-wish-toggle').setAttribute('aria-expanded','false');$('#booking-wish-toggle').lastElementChild.textContent='Добавить пожелание';$('#booking-consent-note').hidden=true;$('.booking-consent-info').setAttribute('aria-expanded','false');}
+  currentIntent=trigger.dataset.intent||(isBeard?selectedBeardIntent:'');currentService=trigger.dataset.service||data.defaultService||'';currentStyle=data.styles.some(s=>s.id===trigger.dataset.style)?trigger.dataset.style:'';if(isCombo&&!Object.hasOwn(data.intentLabels,currentIntent)&&currentIntent!=='entrance')currentIntent='';if($('#booking-form')){$('#booking-form').reset();$('#booking-form-status').textContent='';$('#booking-phone').setCustomValidity('');$('#booking-wish').hidden=true;$('#booking-wish-toggle').setAttribute('aria-expanded','false');$('#booking-wish-toggle').lastElementChild.textContent='Добавить пожелание';$('#booking-consent-note').hidden=true;$('.booking-consent-info').setAttribute('aria-expanded','false');}
   if(isMaster){booking.dataset.fromPreferences=String(trigger.dataset.usePreference==='true');currentIntent=trigger.dataset.usePreference==='true'?masterUI.getPreference():'';}
   if(isContacts){currentService='';currentIntent=trigger.dataset.useContactIntent==='true'?contactsUI.getIntent():trigger.dataset.contactIntent||'booking';}
   if(isPrices&&!data.services.some(s=>s.id===currentService))currentService='';
