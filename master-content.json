@@ -40,6 +40,7 @@
   "pageUrl": "https://moriarty32.github.io/djasarat/master/",
   "locationId": "location",
   "defaultService": "",
+  "stickyTrigger": ".ma-hero",
   "masterPreferences": [
     {
       "id": "keep-length",
@@ -58,6 +59,20 @@
       "label": "Пока не определился"
     }
   ],
+  "initialPreference": "keep-length",
+  "masterReference": true,
+  "masterMedia": {
+    "heroFallback": "assets/master-v27/hero.jpg",
+    "portrait": [
+      {
+        "file": "assets/master-v27/hero-mobile-768.jpg",
+        "width": 768,
+        "height": 568,
+        "alt": "Джасарат, барбер в Брянске"
+      }
+    ],
+    "kind": "generated_identity_preserving"
+  },
   "master": {
     "id": "djasarat",
     "fixtureBuild": false,

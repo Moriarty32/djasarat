@@ -3,7 +3,7 @@ import {initPortfolio} from './portfolio.mjs';
 import {priceBookingMessage} from './pricing.mjs';
 import {setArrowLabel} from './icons.mjs';
 import {contactUrl,bookingMessage} from './links.mjs';
-const masterTools=document.body.dataset.page==='master'?await import('./master.mjs'):null;
+const masterTools=document.body.dataset.page==='master'?await import('./master-reference-v27.mjs'):null;
 const contactsTools=document.body.dataset.page==='contacts'?await import('./contacts.mjs'):null;
 const data=await fetch(new URL(document.body.dataset.content||'content.json',import.meta.url),{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('Content unavailable');return r.json()}).catch(()=>null);
 if(data){
