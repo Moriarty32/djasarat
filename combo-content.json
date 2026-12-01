@@ -41,8 +41,8 @@
       "description": "Поддержать короткую форму.",
       "origin": "generated",
       "category": "combo",
-      "file": "assets/combo/c01-large.webp",
-      "fallbackFile": "assets/combo/c01.jpg",
+      "file": "assets/combo-v24/c01-1448.webp",
+      "fallbackFile": "assets/combo-v24/c01.jpg",
       "anchor": "look-c01"
     },
     {
@@ -53,8 +53,8 @@
       "description": "Собранный повседневный образ.",
       "origin": "generated",
       "category": "combo",
-      "file": "assets/combo/c02-large.webp",
-      "fallbackFile": "assets/combo/c02.jpg",
+      "file": "assets/combo-v24/c02-1448.webp",
+      "fallbackFile": "assets/combo-v24/c02.jpg",
       "anchor": "look-c02"
     },
     {
@@ -65,8 +65,8 @@
       "description": "Обсудить выразительную форму.",
       "origin": "generated",
       "category": "combo",
-      "file": "assets/combo/c03-large.webp",
-      "fallbackFile": "assets/combo/c03.jpg",
+      "file": "assets/combo-v24/c03-1448.webp",
+      "fallbackFile": "assets/combo-v24/c03.jpg",
       "anchor": "look-c03"
     },
     {
@@ -77,8 +77,8 @@
       "description": "Связать стрижку и бороду.",
       "origin": "generated",
       "category": "combo",
-      "file": "assets/combo/c04-large.webp",
-      "fallbackFile": "assets/combo/c04.jpg",
+      "file": "assets/combo-v24/c04-1448.webp",
+      "fallbackFile": "assets/combo-v24/c04.jpg",
       "anchor": "look-c04"
     },
     {
@@ -89,8 +89,8 @@
       "description": "Сохранить длину, обновить детали.",
       "origin": "generated",
       "category": "combo",
-      "file": "assets/combo/c05-large.webp",
-      "fallbackFile": "assets/combo/c05.jpg",
+      "file": "assets/combo-v24/c05-1448.webp",
+      "fallbackFile": "assets/combo-v24/c05.jpg",
       "anchor": "look-c05"
     },
     {
@@ -101,8 +101,8 @@
       "description": "Учесть естественную текстуру.",
       "origin": "generated",
       "category": "combo",
-      "file": "assets/combo/c06-large.webp",
-      "fallbackFile": "assets/combo/c06.jpg",
+      "file": "assets/combo-v24/c06-1448.webp",
+      "fallbackFile": "assets/combo-v24/c06.jpg",
       "anchor": "look-c06"
     },
     {
@@ -113,8 +113,8 @@
       "description": "Не скрывать естественный цвет.",
       "origin": "generated",
       "category": "combo",
-      "file": "assets/combo/c07-large.webp",
-      "fallbackFile": "assets/combo/c07.jpg",
+      "file": "assets/combo-v24/c07-1448.webp",
+      "fallbackFile": "assets/combo-v24/c07.jpg",
       "anchor": "look-c07"
     },
     {
@@ -125,8 +125,8 @@
       "description": "Упорядочить объём без лишнего укорачивания.",
       "origin": "generated",
       "category": "combo",
-      "file": "assets/combo/c08-large.webp",
-      "fallbackFile": "assets/combo/c08.jpg",
+      "file": "assets/combo-v24/c08-1448.webp",
+      "fallbackFile": "assets/combo-v24/c08.jpg",
       "anchor": "look-c08"
     }
   ],
