@@ -39,5 +39,12 @@
   "locationId": "location",
   "stickyTrigger": "#haircut",
   "pricingReady": false,
-  "advertisingReady": false
+  "advertisingReady": false,
+  "mapWidget": {
+    "url": "https://yandex.ru/map-widget/v1/?ll=34.350049%2C53.240927&z=17&pt=34.350049%2C53.240927%2Cpm2rdm&lang=ru_RU",
+    "provider": "yandex",
+    "viewUrl": "https://yandex.ru/maps/191/bryansk/house/verkhniy_pereulok_2/Z00YdQJgSUEOQFtpfX51cXVhYw==/",
+    "pointLevel": "building",
+    "address": "Брянск, Верхний переулок, 2"
+  }
 }
