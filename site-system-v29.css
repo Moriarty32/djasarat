@@ -1,0 +1,120 @@
+/* Canonical roles measured on the published homepage, 2026-12-01.
+   The homepage keeps its original composition/cascade. Page CSS owns layout. */
+:root{
+ --surface-dark:var(--ink);--surface-raised:var(--raised);--surface-light:var(--paper);--surface-light-raised:var(--paper-light);
+ --on-dark:var(--text);--on-dark-muted:var(--muted);--content-text:var(--dark-text);--content-muted:var(--dark-muted);
+ --nav-text:var(--text);--nav-muted:#c8cbbf;--nav-surface:#1b1e18;--nav-border:#796b4b;--content-border:var(--paper-line);--accent-on-light:#795b2d;
+ --hc-cream:var(--surface-light);--hc-gold:var(--accent-on-light);--hc-dark:var(--surface-dark);--hc-line:var(--content-border);
+ --font-display:'Cormorant Garamond',Georgia,serif;--font-body:Manrope,'Segoe UI',sans-serif;
+ --nav-mobile-query:(max-width:1024px);--motion-open:230ms;--motion-close:150ms;--motion-ease:cubic-bezier(.22,1,.36,1);
+ --type-page:clamp(48px,4.5vw,76px);--line-page:1.01;--type-section:clamp(40px,5.1vw,76px);--type-gallery:37px;--type-card:37px;--type-service:60px;
+ --type-copy:24px;--type-lead:25px;--type-caption:19px;--type-label:25px;--type-link:21px;--type-phone:56px;
+ --space-section:60px;--space-heading:22px;--space-card:32px;--control-height:70px;--control-font:28px;--control-padding:12px 34px;--control-gap:24px;
+}
+/* Explicit dark component context fixes body color inheritance at its source. */
+:where(.header,.menu-dialog,.booking-reference,.lightbox){--serif:var(--font-display);color:var(--nav-text)}
+.header{color:var(--nav-text)}
+.nav-dropdown{background:var(--nav-surface);border-color:var(--nav-border)}
+.nav-dropdown:before{background:var(--nav-surface);border-color:var(--nav-border)}
+.nav-dropdown>a:not(.dropdown-price){color:var(--nav-text)}
+.nav-dropdown>a>small{color:var(--nav-muted)}
+.nav-dropdown>a:hover,.nav-dropdown>a:focus-visible{color:var(--accent-hover)}
+.desktop-nav [aria-current=page]{color:var(--accent-hover);text-decoration:underline;text-underline-offset:8px;text-decoration-thickness:1px}
+.menu-dialog [aria-current=page]{color:var(--accent-hover);text-decoration:underline;text-underline-offset:6px}
+.nav-dropdown [aria-current=page]{text-decoration:underline;text-underline-offset:5px}
+.header :focus-visible,.menu-dialog :focus-visible{outline:2px solid var(--accent-hover);outline-offset:4px}
+/* Copy controls have the same appearance as their linked channel counterparts. */
+.booking-direct>button{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px;min-height:38px;padding:6px 12px;border:1px solid #aa9e7c;border-radius:6px;background:transparent;color:#e9e4d8;font:400 15px/1.2 var(--font-body);text-decoration:none;box-shadow:none}
+.booking-direct>button svg{width:24px;height:24px;flex:none}
+.booking-direct .contact-copy-note{display:block;width:100%;font-size:11px;line-height:1.3}
+.booking-direct>button:hover{border-color:var(--accent-hover);background:#c8a66e14}
+/* Root and main are separate contexts: chrome never inherits light-page ink. */
+.site-inner{--serif:var(--font-display);background:var(--surface-light) url('assets/ref-paper.webp') repeat;background-size:800px;color:var(--content-text);font-family:var(--font-body);line-height:1.6}
+.site-inner main{font:400 var(--type-copy)/1.45 var(--font-body);color:var(--content-text)}
+.site-inner main :where(p,li){max-width:70ch}
+.site-inner main :where(h1,h2,h3){font-family:var(--font-display);font-weight:500;letter-spacing:-.035em;text-wrap:pretty;overflow-wrap:normal}
+.site-inner .ui-page-title{font-size:var(--type-page);line-height:var(--line-page);font-weight:500;letter-spacing:-.035em}
+.site-inner .ui-section-title{font-size:var(--type-section);line-height:1.02;font-weight:500;letter-spacing:-.035em}
+.site-inner .ui-address-title{font-size:var(--type-section);line-height:1.05}
+.site-inner .ui-panel-heading{font-size:44px;line-height:1.05}
+.site-inner .ui-service-title{font-size:var(--type-service);line-height:1;font-weight:500}
+.site-inner .ui-card-title{font-size:var(--type-card);line-height:1.05}
+.site-inner .ui-gallery-title{font-size:var(--type-gallery);line-height:1.05}
+.site-inner .ui-copy{font:400 var(--type-copy)/1.45 var(--font-body);letter-spacing:0}
+.site-inner .ui-lead{font:400 var(--type-lead)/1.45 var(--font-body);letter-spacing:0}
+.site-inner .ui-hero-copy{font:400 clamp(16px,1.15vw,20px)/1.6 var(--font-body);max-width:53ch}
+.site-inner .ui-statement{font:500 30px/1.3 var(--font-body);letter-spacing:0}
+.site-inner .ui-caption{font:400 var(--type-caption)/1.35 var(--font-body);letter-spacing:0}
+.site-inner .ui-eyebrow{font:400 clamp(17px,2.3svh,23px)/1.6 var(--font-body);text-transform:none;letter-spacing:0;color:var(--on-dark)}
+.site-inner .ui-label{display:flex;align-items:center;flex-wrap:wrap;gap:16px;font:600 var(--type-label)/1.5 var(--font-display);letter-spacing:0;text-transform:uppercase;color:inherit;margin:0 0 32px}
+.site-inner .ui-label:after{content:'';height:1px;flex:1;min-width:24px;background:currentColor;opacity:.5}
+.site-inner .ui-price-display{font:500 clamp(48px,6.2vw,90px)/1.02 var(--font-display);letter-spacing:-.035em;color:var(--accent-on-light)}
+.site-inner .ui-price-display :where(.co-currency,.wr-currency,.pr-currency){font:inherit;font-family:Georgia,serif;font-size:.8em}
+.site-inner .ui-price-caption{display:block;font:400 var(--type-caption)/1.4 var(--font-body);letter-spacing:0}
+.site-inner .ui-channel-title{font:600 19px/1.35 var(--font-body);letter-spacing:0}
+.site-inner .ui-contact-name{font:500 49px/1.05 var(--font-display)}
+.site-inner :where(.co-phone,.contact-phone){font:500 var(--type-phone)/1.6 var(--font-display);white-space:normal}
+.site-inner :where(.co-phone,.hc-contact-line,.contact-phone)>span{white-space:nowrap}
+.site-inner main .button{min-width:0;max-width:100%;font-family:var(--font-display);font-size:var(--control-font);font-weight:500;line-height:1.5;letter-spacing:-.035em;min-height:var(--control-height);height:auto;padding:var(--control-padding);gap:var(--control-gap);border:1px solid #e0c795;border-radius:0;background:linear-gradient(105deg,#d4b37c,#c3a16b 50%,#d6ba88);color:var(--ink);box-shadow:inset 0 0 0 3px #c6a974,inset 0 0 0 4px #e0c99c;white-space:normal;text-align:center;transition:background .25s,box-shadow .3s,transform .3s}
+.site-inner main .button:hover{background:linear-gradient(105deg,#e2c791,#d5b57d);box-shadow:inset 0 0 0 3px #c6a974,0 10px 30px #0002;transform:translateY(-2px)}
+.site-inner main .button>span:not([aria-hidden]){font:inherit}
+.site-inner main .button .arrow-icon{width:20px;height:20px;min-width:20px}
+.site-inner main .hc-outline{background:transparent;color:inherit;border-color:currentColor;box-shadow:none}
+.site-inner main .hc-outline:hover{background:#c8a66e1a;box-shadow:none}
+.site-inner main .text-link{font:400 var(--type-link)/1.5 var(--font-body);letter-spacing:0;min-height:44px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;white-space:normal}
+.site-inner :focus-visible{outline:2px solid #795b2d;outline-offset:4px}
+.site-inner .header :focus-visible,.site-inner dialog :focus-visible,.site-inner .footer :focus-visible{outline-color:var(--accent-hover)}
+.site-inner .hc-icon{stroke-width:1.4}
+.site-inner :where(.hc-hero,.co-hero,.hc-closing,.wr-closing,.co-closing){color:var(--on-dark)}
+.site-inner :where(.wr-service-combo,.co-service-combo,.pr-service-combo,.prices-row-combo) .ui-price-display{color:var(--accent)}
+.site-inner main>section:not(:first-child){padding-block:var(--space-section)}
+.site-inner main>section :where(.shell){min-width:0}
+.site-inner :where(.hc-hero,.co-hero) .hc-actions{flex-wrap:wrap}
+.site-inner :where(.hc-hero,.co-hero){--control-font:clamp(23px,1.7vw,30px);--control-padding:12px 25px;--control-gap:24px}
+.site-inner :where(.hc-gallery-head,.gallery-head)>p{font-size:var(--type-lead)}
+.site-inner :where(.wr-card-copy,.style-caption)>p{font-size:var(--type-caption);line-height:1.35}
+.site-inner .filters button{font:400 27px/1 var(--font-display);padding:8px 20px;min-height:54px;border:0;border-radius:0;background:var(--ink);color:var(--accent);box-shadow:none}
+.site-inner .filters button[aria-pressed=true]{background:var(--accent);color:var(--ink)}
+.site-inner .filters button:hover{background:var(--raised);color:var(--text)}
+.site-inner :where(.master-preference-list label>span,.co-intent-options span,[data-beard-intent]){font-family:var(--font-body);font-size:18px;line-height:1.4;min-height:48px}
+.site-inner .co-intent-options input:checked+span{background:var(--accent);color:var(--ink);border-color:var(--accent-on-light)}
+.site-inner .contacts-copy-fallback{font:400 16px/1.5 var(--font-body)}
+.site-inner .co-channel{flex-wrap:wrap}
+.site-inner .co-channel .button{font:400 16px/1.4 var(--font-body);min-height:44px;padding:8px 12px;gap:8px;background:transparent;color:var(--content-text);box-shadow:none;border:1px solid var(--content-border)}
+.site-inner .co-channel .ui-copy{font-size:18px}
+.site-inner .co-entrance h2{white-space:normal}
+.site-inner .ui-faq-summary{font:600 24px/1.35 var(--font-body);padding:20px 12px 20px 32px;min-height:64px;list-style:none}
+.site-inner .ui-faq-item{border:1px solid var(--paper-line);border-radius:0}
+.site-inner .ui-faq-item>p{font-size:21px;line-height:1.5;padding:0 32px 24px}
+.site-inner .ui-details-summary{font:500 18px/1.4 var(--font-body);min-height:44px}
+.site-inner .footer{color:var(--text)}
+/* Components corrected together after the first desktop/mobile inspection. */
+.site-inner main :where(div,article){min-width:0}
+.site-inner .ui-service-card{padding:var(--space-card);border-radius:0}
+.site-inner .ui-phone-number{white-space:nowrap}
+.site-inner :where(.hc-breadcrumbs,.haircut-breadcrumbs){font:400 17px/1.5 var(--font-body)}
+.site-inner :where(.hc-hero-meta,.hc-hero-address){font:400 16px/1.5 var(--font-body)}
+.site-inner :where(.cm-card-meta,.hc-card-meta,.wr-card-meta){font:400 17px/1.4 var(--font-body)}
+.site-inner :where(.hc-closing-actions,.wr-closing-actions,.co-closing-actions)>a:not(.button){font-size:var(--type-link)}
+.site-inner .ui-icon-inline{width:28px;height:28px;flex:none;stroke-width:1.4}
+.site-inner .ui-icon-leading{width:40px;height:40px;flex:none;stroke-width:1.4}
+.site-inner main .button :where(.ui-icon-inline,.ui-icon-leading){width:24px;height:24px}
+@media(max-width:700px){.site-inner .ui-service-card{padding:24px}.site-inner :where(.hc-breadcrumbs,.haircut-breadcrumbs){font-size:13px}.site-inner :where(.hc-hero-meta,.hc-hero-address){font-size:15px}.site-inner :where(.cm-card-meta,.hc-card-meta,.wr-card-meta){font-size:14px}.site-inner .ui-icon-inline{width:24px;height:24px}}
+.site-inner :where(.pr-promo,.wr-promo,.co-promo,.prices-saving,.ma-comparison>strong,.co-comparison>strong,.wr-comparison>strong){background:var(--accent);color:var(--ink)}
+@media(prefers-reduced-motion:reduce){details::details-content{transition:none}}
+/* The common header owns the breakpoint. Layout-specific breakpoints remain local. */
+@media(max-width:1200px){.site-inner :where(.hc-hero,.co-hero){--control-font:28px;--control-padding:12px 14px}:root{--type-page:clamp(40px,6.4vw,76px);--line-page:1.02}}
+@media(max-width:1024px){:root{--type-section:40px;--type-service:43px;--type-gallery:29px;--type-card:29px;--type-copy:19px;--type-lead:21px;--type-caption:16px;--type-label:22px;--type-phone:36px;--control-font:26px;--control-height:62px}
+ .site-inner .ui-panel-heading{font-size:44px}.site-inner .ui-hero-copy{font-size:17px}.site-inner .ui-faq-summary{font-size:21px}.site-inner .ui-faq-item>p{font-size:19px}
+ .booking-direct>button{font-size:14px;min-height:42px}
+ .site-inner .footer{padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+}
+@media(max-width:700px){.site-inner :where(.hc-hero,.co-hero){--control-font:26px;--control-padding:12px 18px}:root{--type-page:clamp(32px,9.1vw,57px);--line-page:1.04;--type-section:40px;--type-service:45px;--type-gallery:28px;--type-card:28px;--type-copy:18px;--type-lead:18px;--type-caption:15px;--type-label:18px;--type-phone:45px;--space-section:40px;--control-font:26px;--control-height:62px;--control-padding:12px 24px;--control-gap:16px}
+ .site-inner .ui-panel-heading{font-size:38px}.site-inner .ui-hero-copy{font-size:15px;line-height:1.65}.site-inner .ui-statement{font-size:25px}.site-inner .ui-eyebrow{font-size:17px}.site-inner .ui-label{line-height:1.3;margin-bottom:20px;gap:10px}
+ .site-inner .ui-section-title br{display:none}.site-inner .ui-faq-summary{font-size:18px;line-height:1.35;padding:18px 16px 18px 20px}.site-inner .ui-faq-item>p{font-size:18px;padding:0 20px 20px}
+ .site-inner main .text-link{font-size:18px}.site-inner .filters button{font-size:22px;min-height:42px;padding:6px 15px}
+ .site-inner .co-phone{font-size:clamp(29px,9.5vw,45px);line-height:1.35}.site-inner .co-intent-options span{font-size:15px}
+ .site-inner .ui-contact-name{font-size:40px}.site-inner .co-channel .ui-copy{font-size:15px}.site-inner :where(.master-preference-list label>span,[data-beard-intent]){font-size:16px}
+}
+@media(max-width:350px){:root{--type-page:8.9vw;--control-padding:12px 16px;--control-gap:12px}.site-inner .ui-section-title{font-size:36px}.site-inner .ui-service-title{font-size:38px}.site-inner .ui-contact-name{font-size:35px}}
+@media(prefers-reduced-motion:reduce){.site-inner main .button,.site-inner .filters button{transition:none}.site-inner main .button:hover{transform:none}}
