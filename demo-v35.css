@@ -1,0 +1,51 @@
+/* Demo improvements; keeps the established photography, type and materials. */
+body .booking-dialog.contact-v35{width:min(560px,calc(100% - 24px));max-width:560px;max-height:calc(100dvh - 24px);padding:16px;overflow:auto;overscroll-behavior:contain;color:#f5eee2;scrollbar-color:#b69b6b #171a15;scrollbar-width:thin}
+body .contact-v35 .booking-surface{padding:24px;min-height:0;background:#141611;color:#f5eee2}
+body .contact-v35 #booking-title{font:500 clamp(38px,5vw,54px)/1.02 var(--font-display,var(--serif));letter-spacing:-.03em;margin:20px 0 16px;max-width:12ch;overflow-wrap:normal}
+body .contact-v35 .dialog-top{align-items:center;color:#e3d8c2;font:500 12px/1.5 Manrope,sans-serif;letter-spacing:.1em}
+body .contact-v35 .close-dialog{position:static;min-width:44px;width:44px;height:44px;min-height:44px;padding:12px;border:1px solid #bca372;color:#f5eee2;flex:none}
+body .contact-v35 .contact-v35-intro,body .contact-v35 .contact-v35-help,body .contact-v35 .contact-v35-time{font:400 15px/1.6 Manrope,sans-serif;color:#d1c9b9;max-width:46ch;margin:12px 0}
+body .contact-v35 .contact-v35-intro{font-size:16px;margin-bottom:20px}
+body .contact-v35 .booking-context-row{display:flex;align-items:start;gap:14px;justify-content:space-between;margin:0 0 14px}
+body .contact-v35 .booking-context{font:400 15px/1.5 Manrope,sans-serif;color:#e5c992;margin:0}
+body .contact-v35 .text-link{background:none;border:0;color:#e5c992;text-decoration:underline;text-underline-offset:5px;font:400 14px/1.5 Manrope,sans-serif;padding:8px 0;min-height:44px;white-space:normal}
+body .contact-v35 .contact-v35-picker{display:grid;gap:8px;margin:12px 0 0;font:400 14px/1.5 Manrope,sans-serif;color:#d1c9b9}
+body .contact-v35 select{display:block;width:100%;max-width:100%;min-width:0;min-height:48px;padding:10px 38px 10px 12px;font:400 16px/1.5 Manrope,sans-serif;background:#20231c;color:#f5eee2;border:1px solid #9a8d72;border-radius:4px;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23e5c992' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
+body .contact-v35 .contact-v35-offer{font:400 15px/1.6 Manrope,sans-serif;color:#e5c992;margin:12px 0 20px}
+body .contact-v35 .contact-v35-primary{display:grid;gap:12px;margin:22px 0 0}
+body .contact-v35 .contact-v35-primary .button{width:100%;min-height:52px;padding:12px 16px;display:flex;flex-direction:column;justify-content:center;gap:2px;text-align:center;white-space:normal;font:500 24px/1.25 var(--font-display,var(--serif))}
+body .contact-v35 .contact-v35-primary .button>span{font:500 14px/1.5 Manrope,sans-serif;letter-spacing:0}
+body .contact-v35 .contact-v35-primary .hc-outline{background:#191c16;border:1px solid #bca372;box-shadow:none;color:#f5eee2;font:500 16px/1.5 Manrope,sans-serif}
+body .contact-v35 .contact-v35-primary .hc-outline:hover{background:#292c23}
+body .contact-v35 .contact-v35-copy{display:grid;gap:4px;padding-block:12px;border-block:1px solid #94826466;margin-top:18px}
+body .contact-v35 .contact-v35-copy button{display:flex;align-items:center;justify-content:flex-start;gap:12px;width:100%;min-height:46px;padding:10px 0;border:0;background:none;color:#e8dfce;font:400 14px/1.5 Manrope,sans-serif;text-align:left;white-space:normal}
+body .contact-v35 .contact-v35-copy svg{width:21px;height:21px;flex:none;color:#e5c992}
+body .contact-v35 .contact-v35-copy button:hover{color:#e5c992}
+body .contact-v35 .contact-v35-status{color:#e5c992;font:400 14px/1.6 Manrope,sans-serif;margin:12px 0}
+body .contact-v35 .contact-v35-status:empty{display:none}
+body .contact-v35 .booking-message-preview{margin:18px 0;background:none;border:0;padding:0;color:#d1c9b9}
+body .contact-v35 .booking-message-preview summary{min-height:44px;padding:10px 0;font:400 14px/1.5 Manrope,sans-serif;cursor:pointer}
+body .contact-v35 #booking-message{font:400 15px/1.6 Manrope,sans-serif;color:#e8dfce;overflow-wrap:anywhere;margin:12px 0}
+body .contact-v35 .booking-location{display:block;margin:20px 0 0;padding:10px 0;min-height:44px;font:400 14px/1.5 Manrope,sans-serif;color:#e5c992;text-align:left;white-space:normal}
+body .contact-v35 :where(a,button,select,textarea):focus-visible{outline:2px solid #f1d49a;outline-offset:4px}
+.contact-copy-fallback,.contacts-copy-fallback{margin:16px 0;padding:12px;border:1px solid #b69b6b;max-width:100%}
+.contact-copy-fallback label,.contacts-copy-fallback label{display:grid;gap:8px;font:400 14px/1.5 Manrope,sans-serif}
+.contact-copy-fallback textarea,.contacts-copy-fallback textarea{display:block;width:100%;max-width:100%;resize:vertical;min-height:70px;font:400 16px/1.5 Manrope,sans-serif;padding:10px;background:#1f231b;color:#f5eee2;border:1px solid #bca372;border-radius:3px}
+.visit-guide-v35{max-width:900px;margin:38px auto 0;padding-top:24px;border-top:1px solid #aa8b5466;color:inherit}
+.visit-guide-v35 p{font:400 16px/1.6 Manrope,sans-serif;max-width:70ch;margin:0 0 14px;color:inherit}
+body main .premium-hero .demo-offer-condition{flex-basis:100%;font:500 14px/1.5 Manrope,sans-serif;color:#e5c992;margin:0}
+.demo-offer-condition span{display:block;font-weight:400;color:#ded6c6;margin-top:3px}
+body main .premium-hero[data-hero="home"] h1{font-size:clamp(38px,3.8vw,68px);text-wrap:initial}
+@media(max-width:700px){
+ body .contact-v35 .booking-surface{padding:18px 16px}
+ body .booking-dialog.contact-v35{padding:10px;width:calc(100% - 20px)}
+ body .contact-v35 #booking-title{font-size:42px;margin-top:14px}
+ body main .premium-hero[data-hero="home"] h1{font-size:clamp(29px,8.2vw,48px);line-height:1.04}
+ body main .premium-hero[data-hero="combo"] .premium-hero__offer{gap:8px 14px}
+ body main .premium-hero[data-hero="combo"] .demo-offer-condition{font-size:13px}
+ .visit-guide-v35{margin-top:28px;padding-top:20px}
+}
+@media(prefers-reduced-motion:reduce){.contact-v35 *{scroll-behavior:auto}}
+/* Contain the inherited hit-area pseudo-element within the actual close button. */
+body .contact-v35 .close-dialog{position:relative;inset:auto;transform:none}
+body .contact-v35 .close-dialog:after{inset:0}

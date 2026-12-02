@@ -31,7 +31,7 @@
       "priceText": "500 ₽",
       "durationKnown": false,
       "durationText": "Время согласуем при записи",
-      "condition": null,
+      "condition": "По акции — 500 ₽. По отдельности — 600 ₽. Экономия — 100 ₽.",
       "route": "uslugi/strizhka-i-boroda/"
     }
   ],
@@ -210,8 +210,8 @@
   "pageUrl": "https://moriarty32.github.io/djasarat/raboty/",
   "locationId": "location",
   "stickyTrigger": ".wr-hero",
-  "galleryLimit": 12,
-  "galleryInitiallyExpanded": true,
+  "galleryLimit": 6,
+  "galleryInitiallyExpanded": false,
   "showFilters": true,
   "galleryId": "gallery",
   "editorialGallery": true,
@@ -231,5 +231,13 @@
     "viewUrl": "https://yandex.ru/maps/191/bryansk/house/verkhniy_pereulok_2/Z00YdQJgSUEOQFtpfX51cXVhYw==/",
     "pointLevel": "building",
     "address": "Брянск, Верхний переулок, 2"
+  },
+  "preview": true,
+  "analyticsEnabled": false,
+  "contactDeliveryVerified": false,
+  "visitEstimate": {
+    "averageMinutes": 20,
+    "individualDurationConfirmed": false,
+    "source": "Owner message, 2026-12-02"
   }
 }
