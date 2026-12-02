@@ -1,0 +1,72 @@
+/* Shared palette, FAQ, filters and contextual reading. */
+:root{--surface-dark:#151613;--surface-light:#f4eee3;--surface-raised:#24231d;--on-dark:#f7f1e7;--on-dark-muted:#d4cfc4;--content-text:#181a15;--content-muted:#43473f;--accent:#c8a66e;--accent-on-light:#795b2d;--focus-on-light:#795b2d;--focus-on-dark:#e3c48e;--state-success:#cfdec2;--state-error:#f2c6b6;--motion-enter:650ms;--motion-open:230ms;--motion-close:150ms;--motion-feedback:180ms;--motion-ease:cubic-bezier(.22,1,.36,1)}
+.filters{display:flex;align-items:center;flex-wrap:wrap;gap:0;min-width:0}
+.filters button{display:inline-flex;align-items:center;justify-content:center;gap:9px;flex:1;min-width:0;min-height:54px;padding:8px 20px;border:0;border-left:1px solid #aa8b54;border-radius:0;background:transparent;color:var(--content-text);font:400 27px/1.2 var(--font-display);white-space:normal;overflow-wrap:anywhere;transition:background var(--motion-feedback) ease-out,color var(--motion-feedback) ease-out}
+.filters button:first-child{border-left:0}
+.filters button:hover{background:#c8a66e1a;color:var(--content-text)}
+.filters button[aria-pressed=true]{background:var(--surface-dark);color:var(--accent);border-color:transparent;font-weight:600;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+.filters button:focus-visible{outline:2px solid var(--focus-on-light);outline-offset:3px}
+.faq-section{border:0;background-image:linear-gradient(#f4eee399,#f4eee399),url("assets/ref-paper.webp")}
+.faq-layout{display:grid;grid-template-columns:.5fr 1fr;gap:40px}
+.faq-layout>div:first-child{display:contents}
+.faq-layout .section-label,.faq-layout h2{grid-column:1/-1}
+.faq-layout h2{margin-top:-10px}
+.faq-layout>div>p{font-size:26px;margin-top:0}
+.faq-layout>div>p .text-link{font-size:26px;border-left:3px solid var(--accent);padding-left:24px;margin-top:15px}
+.faq-list{grid-column:2;min-width:0}
+.faq-list details{border-top:1px solid var(--paper-line)}
+.faq-list details:first-child{border-top:0}
+.faq-list details:last-child{border-bottom:1px solid var(--paper-line)}
+.faq-list summary{display:flex;align-items:center;justify-content:space-between;position:relative;min-height:82px;padding:20px 12px 20px 32px;gap:24px;font-size:24px;font-weight:600;line-height:1.35;cursor:pointer;list-style:none;overflow-wrap:anywhere}
+.faq-list summary::-webkit-details-marker{display:none}
+.faq-list summary:before{content:"";position:absolute;left:0;top:24px;width:3px;height:28px;background:var(--accent)}
+.faq-list summary>span{font-size:32px;font-weight:400;flex:none;transition:color var(--motion-feedback) ease-out}
+.faq-list details[open] summary>span{font-size:0;transform:none}
+.faq-list details[open] summary>span:after{content:"−";font-size:32px}
+.faq-list details>p{padding:0 40px 28px 32px;color:var(--content-muted);font-size:23px;line-height:1.45;overflow-wrap:anywhere}
+.faq-list summary:hover{color:var(--accent-on-light)}
+.faq-list summary:focus-visible{outline:2px solid var(--focus-on-light);outline-offset:3px}
+.site-inner main>.faq-section{padding-block:60px}
+.site-inner .faq-layout .section-label{font:600 25px/1.5 var(--font-display);margin-bottom:32px;color:var(--content-muted)}
+.site-inner .faq-list details>p{margin:0}
+body main .content-details-v36.faq-list{margin-top:24px;min-width:0;width:100%;grid-column:1/-1}
+body main .content-details-v36.faq-list summary{font-size:clamp(18px,1.8vw,24px);min-height:64px;line-height:1.4;padding-block:18px}
+body main .content-details-v36.faq-list details>p{color:inherit;font-size:16px;line-height:1.65;max-width:72ch;padding-bottom:22px;overflow-wrap:anywhere}
+body main .content-details-v36.faq-list :where(summary,a):focus-visible{outline:2px solid currentColor;outline-offset:5px}
+body main .content-details-v36.faq-list summary:hover{color:inherit}
+body main .content-links-v36 a{color:inherit;text-decoration:underline;text-underline-offset:4px}
+body main .style-card>.button{min-height:52px;padding-inline:18px;gap:12px;font-size:clamp(20px,1.8vw,26px)}
+.footer-in-view .sticky-bar{visibility:hidden;pointer-events:none}
+@media(max-width:1024px){.filters button{font-size:24px}.faq-list summary{font-size:21px}.faq-list details>p{font-size:19px}.faq-layout>div>p,.faq-layout>div>p .text-link{font-size:22px}}
+@media(max-width:700px){
+ .filters{gap:8px;margin-block:25px 28px;justify-content:start}
+ .filters button{flex:initial;font-size:22px;min-height:44px;padding:6px 12px}
+ .faq-layout{display:block}.faq-layout>div:first-child{display:block}.faq-layout h2{margin-top:0}.faq-layout>div>p{margin-block:25px;font-size:20px}.faq-layout>div>p .text-link{font-size:20px;margin-top:8px}
+ .faq-list summary{font-size:18px;min-height:70px;padding:18px 5px 18px 20px;gap:15px}.faq-list summary:before{top:21px;height:24px;width:2px}.faq-list details>p{font-size:17px;padding:0 15px 22px 20px}
+ body main .content-details-v36.faq-list summary{font-size:18px}body main .content-details-v36.faq-list details>p{font-size:16px;padding-right:10px}
+}
+/* A real map has a reserved frame, unobstructed controls and visible credits.
+   Address, external map link and contact actions remain usable independently. */
+.location-map{min-width:0;width:100%;align-self:start;border:1px solid var(--paper-line);background:var(--paper-light);color:var(--dark-text)}
+.location-map__heading{display:flex;justify-content:space-between;align-items:baseline;gap:12px 24px;flex-wrap:wrap;padding:20px 24px}
+.location-map__heading h3{font:500 30px/1.1 var(--font-display);letter-spacing:-.025em}
+.location-map__heading>span{font:400 13px/1.4 var(--font-body);color:var(--dark-muted)}
+.location-map__viewport{height:460px;width:100%;background:#e8e3d8;isolation:isolate}
+.location-map__viewport iframe{display:block;width:100%;height:100%;border:0;filter:none;color-scheme:light}
+.location-map__footer{padding:14px 24px 20px}
+.location-map__footer .text-link{font:400 18px/1.5 var(--font-body)}
+.location-map__footer p{font:400 14px/1.5 var(--font-body);color:var(--dark-muted);margin-top:8px}
+@media(max-width:1024px){
+ .site-inner main>.faq-section{padding-block:54px}
+ .site-inner .faq-layout .section-label{font-size:22px}
+}
+@media(max-width:700px){
+ .faq-list{grid-column:auto}
+ .site-inner main>.faq-section{padding-block:42px}
+ .site-inner .faq-layout .section-label{font-size:18px;margin-bottom:25px}
+ .location-map__heading{padding:18px}
+ .location-map__heading h3{font-size:27px}
+ .location-map__viewport{height:440px}
+ .location-map__footer{padding:12px 18px 18px}
+}
+@media(prefers-reduced-motion:reduce){.filters button,.faq-list summary>span{transition:none}}
